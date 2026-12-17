@@ -1,0 +1,794 @@
+customer_id,customer_name,segment,first_order_date,last_order_date,total_orders,lifetime_sales,lifetime_profit,avg_discount,recency_days,customer_tier
+AA-10315,Alex Avila,Consumer,2014-03-31,2017-06-29,5,5563.56,-362.88,0.0909,184,At-Risk / Unprofitable
+AA-10375,Allen Armold,Consumer,2014-04-21,2017-12-11,9,1056.39,277.38,0.08,19,Loyal Repeat
+AA-10480,Andrew Allen,Consumer,2014-05-04,2017-04-15,4,1790.51,435.83,0.0167,259,Standard Repeat
+AA-10645,Anna Andreadi,Consumer,2014-06-22,2017-11-05,6,5086.94,857.8,0.0639,55,VIP Champion
+AB-10015,Aaron Bergman,Consumer,2014-02-18,2016-11-10,3,886.16,129.35,0.0667,415,Standard Repeat
+AB-10060,Adam Bellavance,Home Office,2015-09-18,2017-11-06,8,7755.62,2054.59,0.0444,54,VIP Champion
+AB-10105,Adrian Barton,Consumer,2014-12-20,2017-11-19,10,14473.57,5444.81,0.24,41,VIP Champion
+AB-10150,Aimee Bixby,Consumer,2014-03-05,2017-11-19,5,966.71,313.66,0.1333,41,Loyal Repeat
+AB-10165,Alan Barnes,Consumer,2014-11-16,2017-12-05,8,1113.84,220.81,0.1357,25,Loyal Repeat
+AB-10255,Alejandro Ballentine,Home Office,2014-07-22,2017-07-17,9,914.53,264.57,0.1,166,Loyal Repeat
+AB-10600,Ann Blume,Corporate,2014-11-18,2017-11-10,4,1515.86,-274.96,0.375,50,At-Risk / Unprofitable
+AC-10420,Alyssa Crouse,Corporate,2014-07-12,2017-05-12,3,925.8,-62.13,0.32,232,At-Risk / Unprofitable
+AC-10450,Amy Cox,Consumer,2014-10-31,2017-12-19,7,5527.85,1366.01,0.1889,11,VIP Champion
+AC-10615,Ann Chong,Corporate,2015-09-15,2017-12-24,5,2537.69,298.83,0.1111,6,Loyal Repeat
+AC-10660,Anna Chung,Consumer,2014-10-15,2017-03-23,5,657.32,-28.7,0.1833,282,At-Risk / Unprofitable
+AD-10180,Alan Dominguez,Home Office,2014-11-19,2017-12-01,8,6106.88,1869.93,0.0583,29,VIP Champion
+AF-10870,Art Ferguson,Consumer,2015-12-06,2017-11-19,7,2052.91,317.97,0.2,41,Loyal Repeat
+AF-10885,Art Foster,Consumer,2014-05-10,2016-11-10,4,861.56,-163.12,0.2571,415,At-Risk / Unprofitable
+AG-10270,Alejandro Grove,Consumer,2014-05-13,2017-03-27,5,2582.9,732.74,0.0143,278,Loyal Repeat
+AG-10300,Aleksandra Gannaway,Corporate,2014-04-26,2017-09-03,4,367.55,59.29,0.08,118,Standard Repeat
+AG-10330,Alex Grayson,Consumer,2016-08-03,2017-12-22,5,660.97,-5.14,0.2333,8,At-Risk / Unprofitable
+AG-10390,Allen Goldenen,Consumer,2014-04-19,2017-09-07,5,200.94,69.28,0.225,114,Loyal Repeat
+AG-10495,Andrew Gjertsen,Corporate,2015-01-04,2017-10-13,8,2356.86,295.67,0.2048,78,Loyal Repeat
+AG-10525,Andy Gerbode,Corporate,2014-08-09,2015-09-07,4,1455.04,-152.76,0.1556,845,At-Risk / Unprofitable
+AG-10675,Anna Gayman,Consumer,2015-05-07,2017-09-24,7,3489.04,-246.43,0.1613,97,At-Risk / Unprofitable
+AG-10765,Anthony Garverick,Home Office,2014-09-17,2017-10-14,4,170.58,-8.43,0.46,77,At-Risk / Unprofitable
+AG-10900,Arthur Gainer,Consumer,2014-07-23,2017-09-25,10,4510.8,343.68,0.1667,96,Loyal Repeat
+AH-10030,Aaron Hawkins,Corporate,2014-04-22,2017-12-18,7,1744.7,365.22,0.0909,12,Loyal Repeat
+AH-10075,Adam Hart,Corporate,2014-11-16,2017-11-26,10,3250.34,281.19,0.135,34,Loyal Repeat
+AH-10120,Adrian Hane,Home Office,2014-07-18,2017-10-31,7,1735.51,-2.31,0.2375,60,At-Risk / Unprofitable
+AH-10195,Alan Haines,Corporate,2015-03-05,2017-11-05,4,1587.45,-378.55,0.35,55,At-Risk / Unprofitable
+AH-10210,Alan Hwang,Consumer,2014-11-29,2017-12-24,9,4805.34,1308.55,0.0923,6,Loyal Repeat
+AH-10465,Amy Hunt,Consumer,2015-01-03,2017-05-14,5,2495.39,-196.12,0.14,230,At-Risk / Unprofitable
+AH-10585,Angele Hood,Consumer,2014-10-26,2017-12-09,4,738.5,83.96,0.12,21,Standard Repeat
+AH-10690,Anna Häberlin,Corporate,2014-04-02,2016-11-15,12,7888.29,1298.02,0.2174,410,VIP Champion
+AI-10855,Arianne Irving,Consumer,2014-04-28,2017-12-17,10,4375.79,867.73,0.0722,13,Loyal Repeat
+AJ-10780,Anthony Jacobs,Corporate,2014-01-10,2017-10-16,7,4867.34,150.71,0.0867,75,Loyal Repeat
+AJ-10795,Anthony Johnson,Corporate,2014-05-14,2017-07-17,7,4501.39,1158.71,0.0833,166,Loyal Repeat
+AJ-10945,Ashley Jarboe,Consumer,2014-03-03,2017-10-06,7,1839.24,521.14,0.04,85,Loyal Repeat
+AJ-10960,Astrea Jones,Consumer,2014-09-14,2017-10-17,3,629.25,60.43,0.04,74,Standard Repeat
+AM-10360,Alice McCarthy,Corporate,2014-10-06,2017-12-02,5,814.01,194.99,0.125,28,Loyal Repeat
+AM-10705,Anne McFarland,Consumer,2014-10-31,2017-07-21,8,5664.02,1085.73,0.0636,162,VIP Champion
+AO-10810,Anthony O'Donnell,Corporate,2016-08-16,2016-08-16,1,161.28,12.1,0.2,501,One-Time Buyer
+AP-10720,Anne Pryor,Home Office,2014-03-03,2017-11-19,8,1638.55,285.79,0.1632,41,Loyal Repeat
+AP-10915,Arthur Prichep,Consumer,2014-08-23,2017-09-23,10,3323.56,579.31,0.0935,98,Loyal Repeat
+AR-10345,Alex Russell,Corporate,2014-12-30,2017-09-10,4,1055.69,-221.05,0.26,111,At-Risk / Unprofitable
+AR-10405,Allen Rosenblatt,Corporate,2014-10-03,2017-08-27,5,2236.13,-98.76,0.1,125,At-Risk / Unprofitable
+AR-10510,Andrew Roberts,Consumer,2014-05-02,2017-12-16,5,264.86,43.67,0.2143,14,Loyal Repeat
+AR-10540,Andy Reiter,Consumer,2014-11-25,2017-12-24,6,6608.45,2884.62,0.0667,6,VIP Champion
+AR-10570,Anemone Ratner,Consumer,2016-07-14,2016-07-14,1,88.15,32.63,0.0,534,One-Time Buyer
+AR-10825,Anthony Rawles,Corporate,2014-06-30,2017-11-02,8,4523.34,494.84,0.0769,58,Loyal Repeat
+AS-10045,Aaron Smayling,Corporate,2014-07-27,2017-10-03,7,3050.69,-253.57,0.355,88,At-Risk / Unprofitable
+AS-10090,Adam Shillingsburg,Consumer,2014-09-22,2017-12-02,9,3255.31,64.54,0.18,28,Loyal Repeat
+AS-10135,Adrian Shami,Home Office,2016-11-13,2017-11-19,2,58.82,21.85,0.0667,41,Standard Repeat
+AS-10225,Alan Schoenberger,Corporate,2014-10-18,2017-12-08,5,4260.78,719.78,0.0615,22,Loyal Repeat
+AS-10240,Alan Shonely,Consumer,2014-03-15,2017-06-21,7,584.61,33.72,0.2692,192,Loyal Repeat
+AS-10285,Alejandro Savely,Corporate,2016-05-21,2017-12-11,6,3214.24,354.63,0.225,19,Loyal Repeat
+AS-10630,Ann Steele,Home Office,2014-08-01,2017-09-29,7,833.4,136.49,0.1833,92,Loyal Repeat
+AT-10435,Alyssa Tate,Home Office,2014-11-24,2017-12-09,6,1171.81,100.88,0.2,21,Loyal Repeat
+AT-10735,Annie Thurman,Consumer,2014-08-30,2017-12-17,10,3831.86,974.11,0.0875,13,Loyal Repeat
+AW-10840,Anthony Witt,Consumer,2015-04-13,2017-12-10,4,649.38,65.77,0.2,20,Standard Repeat
+AW-10930,Arthur Wiediger,Home Office,2014-07-14,2017-11-14,7,2852.97,-104.55,0.3063,46,At-Risk / Unprofitable
+AY-10555,Andy Yotov,Corporate,2014-04-06,2017-12-16,4,497.01,103.35,0.1,14,Standard Repeat
+AZ-10750,Annie Zypern,Consumer,2014-03-17,2017-07-23,6,1622.02,154.95,0.125,160,Loyal Repeat
+BB-10990,Barry Blumstein,Corporate,2014-07-27,2017-09-16,5,744.34,11.58,0.2,105,Loyal Repeat
+BB-11545,Brenda Bowman,Corporate,2015-06-05,2017-12-02,9,6765.73,1015.07,0.195,28,VIP Champion
+BC-11125,Becky Castell,Home Office,2014-07-06,2017-06-11,9,2933.68,251.6,0.1111,202,Loyal Repeat
+BD-11320,Bill Donatelli,Consumer,2015-05-31,2017-11-27,12,5718.52,1094.5,0.0789,33,VIP Champion
+BD-11500,Bradley Drucker,Consumer,2014-02-01,2017-11-25,6,4411.24,1142.12,0.135,35,Loyal Repeat
+BD-11560,Brendan Dodson,Home Office,2015-05-30,2017-03-27,2,320.54,116.71,0.0,278,Standard Repeat
+BD-11605,Brian Dahlen,Consumer,2014-01-13,2017-09-24,7,3288.47,634.85,0.0725,97,Loyal Repeat
+BD-11620,Brian DeCherney,Consumer,2014-06-30,2017-10-22,6,1538.11,206.76,0.175,69,Loyal Repeat
+BD-11635,Brian Derr,Consumer,2014-10-05,2017-12-21,3,582.65,141.53,0.1,9,Standard Repeat
+BD-11725,Bruce Degenhardt,Consumer,2015-07-03,2017-09-28,6,1526.5,333.98,0.02,93,Loyal Repeat
+BD-11770,Bryan Davis,Consumer,2016-03-10,2017-02-06,6,658.47,141.26,0.12,327,Loyal Repeat
+BE-11335,Bill Eplett,Home Office,2016-01-15,2017-09-02,5,4204.68,1487.77,0.0222,119,Loyal Repeat
+BE-11410,Bobby Elias,Consumer,2016-02-07,2017-09-23,5,2261.44,755.92,0.16,98,Loyal Repeat
+BE-11455,Brad Eason,Home Office,2015-08-02,2017-04-20,6,1727.65,139.2,0.1462,254,Loyal Repeat
+BF-10975,Barbara Fisher,Corporate,2014-07-14,2017-09-30,7,599.8,227.44,0.1462,91,Loyal Repeat
+BF-11005,Barry Franz,Home Office,2014-09-25,2017-11-21,4,1333.88,-291.38,0.18,39,At-Risk / Unprofitable
+BF-11020,Barry Französisch,Corporate,2014-02-15,2017-10-17,8,2888.51,302.02,0.2571,74,Loyal Repeat
+BF-11080,Bart Folk,Consumer,2014-11-28,2017-12-05,3,272.95,110.93,0.0,25,Standard Repeat
+BF-11170,Ben Ferrer,Home Office,2014-04-13,2017-12-14,11,5907.97,1538.21,0.1222,16,VIP Champion
+BF-11215,Benjamin Farhat,Home Office,2014-11-09,2017-10-26,4,1585.16,523.21,0.05,65,Standard Repeat
+BF-11275,Beth Fritzler,Corporate,2014-03-22,2017-11-03,3,791.99,25.87,0.15,57,Standard Repeat
+BG-11035,Barry Gonzalez,Consumer,2014-11-05,2017-12-02,8,2798.95,-711.43,0.1917,28,At-Risk / Unprofitable
+BG-11695,Brooke Gillingham,Corporate,2014-05-11,2017-11-24,6,1874.17,107.57,0.1375,36,Loyal Repeat
+BG-11740,Bruce Geld,Consumer,2014-03-23,2017-11-03,6,1006.36,119.35,0.1429,57,Loyal Repeat
+BH-11710,Brosina Hoffman,Consumer,2014-06-09,2017-12-07,8,6255.35,802.79,0.1833,23,VIP Champion
+BK-11260,Berenike Kampe,Consumer,2014-08-03,2017-10-14,6,659.14,-63.76,0.2063,77,At-Risk / Unprofitable
+BM-11140,Becky Martin,Consumer,2014-09-08,2017-02-26,4,11789.63,-1659.96,0.1688,307,At-Risk / Unprofitable
+BM-11575,Brendan Murry,Corporate,2015-09-15,2017-09-21,6,808.16,95.58,0.18,100,Loyal Repeat
+BM-11650,Brian Moss,Corporate,2014-07-09,2017-11-27,11,7294.19,2199.28,0.0845,33,VIP Champion
+BM-11785,Bryan Mills,Consumer,2014-06-06,2017-05-26,10,1338.84,137.74,0.25,218,Loyal Repeat
+BN-11470,Brad Norvell,Corporate,2014-09-12,2017-12-06,4,265.3,36.61,0.1667,24,Standard Repeat
+BN-11515,Bradley Nguyen,Consumer,2014-03-17,2017-12-21,5,1459.34,340.71,0.0235,9,Loyal Repeat
+BO-11350,Bill Overfelt,Corporate,2016-01-03,2017-08-15,5,2682.73,278.78,0.2333,137,Loyal Repeat
+BO-11425,Bobby Odegard,Consumer,2015-09-10,2017-10-16,2,130.83,59.45,0.0,75,Standard Repeat
+BP-11050,Barry Pond,Corporate,2014-10-12,2017-10-08,5,983.42,209.78,0.1429,83,Loyal Repeat
+BP-11095,Bart Pistole,Corporate,2014-06-07,2017-12-13,12,2442.04,433.98,0.165,17,Loyal Repeat
+BP-11155,Becky Pak,Consumer,2015-06-04,2017-10-02,6,1697.86,647.38,0.0818,89,Loyal Repeat
+BP-11185,Ben Peterman,Corporate,2015-03-24,2017-12-29,9,3675.86,363.6,0.1944,1,Loyal Repeat
+BP-11230,Benjamin Patterson,Consumer,2014-04-20,2017-11-21,5,1181.49,-197.27,0.0667,39,At-Risk / Unprofitable
+BP-11290,Beth Paige,Consumer,2014-10-03,2017-12-18,7,2475.16,-319.06,0.3,12,At-Risk / Unprofitable
+BS-11365,Bill Shonely,Corporate,2014-05-04,2016-06-20,5,10501.65,2616.06,0.0111,558,Loyal Repeat
+BS-11380,Bill Stewart,Corporate,2014-11-29,2017-12-02,5,3887.83,-17.53,0.2769,28,At-Risk / Unprofitable
+BS-11590,Brendan Sweed,Corporate,2014-01-14,2017-11-25,6,2454.93,381.78,0.3,35,Loyal Repeat
+BS-11665,Brian Stugart,Consumer,2014-06-23,2016-05-27,3,3288.11,238.74,0.1818,582,Standard Repeat
+BS-11755,Bruce Stewart,Consumer,2014-05-18,2017-12-29,7,2562.38,-113.3,0.1321,1,At-Risk / Unprofitable
+BS-11800,Bryan Spruell,Home Office,2015-09-26,2017-04-09,2,949.43,194.05,0.0,265,Standard Repeat
+BT-11305,Beth Thompson,Home Office,2014-04-25,2017-01-28,5,2567.66,417.59,0.0444,336,Loyal Repeat
+BT-11395,Bill Tyler,Corporate,2014-10-28,2017-03-03,6,2186.61,257.92,0.15,302,Loyal Repeat
+BT-11440,Bobby Trafton,Consumer,2014-06-04,2016-06-18,4,603.88,-77.53,0.1571,560,At-Risk / Unprofitable
+BT-11485,Brad Thomas,Home Office,2015-12-27,2016-03-11,2,415.2,126.87,0.0667,659,Standard Repeat
+BT-11530,Bradley Talbott,Home Office,2014-05-21,2017-09-30,5,2684.49,409.5,0.1,91,Loyal Repeat
+BT-11680,Brian Thompson,Consumer,2014-11-28,2017-12-10,7,3196.75,447.75,0.07,20,Loyal Repeat
+BV-11245,Benjamin Venier,Corporate,2015-03-26,2017-01-30,5,1523.27,315.22,0.0929,334,Loyal Repeat
+BW-11065,Barry Weirich,Consumer,2014-05-25,2017-06-01,3,385.52,-58.29,0.1333,212,At-Risk / Unprofitable
+BW-11110,Bart Watters,Corporate,2015-03-20,2017-08-31,8,4750.36,921.26,0.1412,121,Loyal Repeat
+BW-11200,Ben Wallace,Consumer,2014-08-12,2017-06-10,6,1738.41,247.0,0.15,203,Loyal Repeat
+CA-11965,Carol Adams,Corporate,2014-01-26,2017-09-25,6,3789.72,1143.38,0.112,96,Loyal Repeat
+CA-12055,Cathy Armstrong,Home Office,2015-09-05,2016-11-24,5,1679.72,211.26,0.3,401,Loyal Repeat
+CA-12265,Christina Anderson,Consumer,2014-03-25,2017-11-04,9,2648.29,279.62,0.1894,56,Loyal Repeat
+CA-12310,Christine Abelman,Corporate,2014-07-19,2017-12-17,4,1421.95,246.02,0.1182,13,Standard Repeat
+CA-12775,Cynthia Arntzen,Consumer,2014-06-28,2017-09-01,7,3041.57,204.49,0.1882,120,Loyal Repeat
+CB-12025,Cassandra Brandow,Consumer,2014-03-21,2017-11-13,10,6076.14,150.21,0.1635,47,VIP Champion
+CB-12415,Christy Brittain,Consumer,2015-11-05,2017-12-04,8,1949.2,272.39,0.3333,26,Loyal Repeat
+CB-12535,Claudia Bergmann,Corporate,2015-01-02,2017-06-16,8,4246.46,1049.56,0.05,197,Loyal Repeat
+CC-12100,Chad Cunningham,Home Office,2014-12-16,2016-09-29,6,1770.94,208.59,0.2154,457,Loyal Repeat
+CC-12145,Charles Crestani,Consumer,2014-07-20,2017-09-15,7,2471.65,392.28,0.0818,106,Loyal Repeat
+CC-12220,Chris Cortes,Consumer,2014-09-09,2017-12-10,12,3913.42,393.96,0.1182,20,Loyal Repeat
+CC-12370,Christopher Conant,Consumer,2016-05-23,2017-11-17,5,12129.07,2177.05,0.2818,43,Loyal Repeat
+CC-12430,Chuck Clark,Home Office,2015-09-06,2017-12-30,10,2870.05,424.66,0.0579,0,Loyal Repeat
+CC-12475,Cindy Chapman,Consumer,2014-05-16,2017-11-21,9,1659.44,154.85,0.1615,39,Loyal Repeat
+CC-12550,Clay Cheatham,Consumer,2017-06-15,2017-12-03,3,113.83,33.87,0.15,27,Standard Repeat
+CC-12610,Corey Catlett,Corporate,2014-08-27,2017-11-26,7,2540.63,331.43,0.275,34,Loyal Repeat
+CC-12670,Craig Carreira,Consumer,2014-12-23,2017-12-01,7,2269.7,187.84,0.1679,29,Loyal Repeat
+CC-12685,Craig Carroll,Consumer,2014-03-22,2015-10-23,4,2854.12,850.16,0.25,799,Standard Repeat
+CD-11920,Carlos Daly,Consumer,2014-03-24,2017-11-20,5,2033.97,426.66,0.0444,40,Loyal Repeat
+CD-11980,Carol Darley,Consumer,2016-11-24,2017-11-06,3,639.77,-206.72,0.4333,54,At-Risk / Unprofitable
+CD-12280,Christina DeMoss,Consumer,2017-11-05,2017-11-18,2,1205.58,233.03,0.0846,42,Standard Repeat
+CD-12790,Cynthia Delaney,Home Office,2014-02-02,2016-11-26,5,1860.73,403.84,0.0267,399,Loyal Repeat
+CG-12040,Catherine Glotzbach,Home Office,2015-06-01,2017-11-11,6,904.47,86.51,0.1889,49,Loyal Repeat
+CG-12520,Claire Gute,Consumer,2015-10-15,2017-01-26,3,1148.78,169.93,0.2,338,Standard Repeat
+CH-12070,Cathy Hwang,Home Office,2015-06-25,2016-02-08,3,1537.24,195.15,0.15,691,Standard Repeat
+CJ-11875,Carl Jackson,Corporate,2016-12-30,2016-12-30,1,16.52,1.65,0.2,365,One-Time Buyer
+CJ-12010,Caroline Jumper,Consumer,2016-03-10,2017-06-24,8,11164.97,858.74,0.1885,189,VIP Champion
+CK-12205,Chloris Kastensmidt,Consumer,2014-03-11,2017-11-21,13,3154.86,141.28,0.2344,39,Loyal Repeat
+CK-12325,Christine Kargatis,Home Office,2014-03-14,2017-09-01,5,2945.32,261.22,0.1833,120,Loyal Repeat
+CK-12595,Clytie Kelty,Consumer,2014-12-26,2017-11-17,11,2372.75,497.71,0.184,43,Loyal Repeat
+CK-12760,Cyma Kinney,Corporate,2014-02-07,2017-10-09,9,1582.11,-338.43,0.15,82,At-Risk / Unprofitable
+CL-11890,Carl Ludwig,Consumer,2014-07-26,2017-09-15,4,1262.01,328.08,0.0571,106,Standard Repeat
+CL-12565,Clay Ludtke,Consumer,2014-03-04,2017-03-21,12,10880.55,1933.78,0.1143,284,VIP Champion
+CL-12700,Craig Leslie,Home Office,2016-04-24,2017-09-16,5,2353.59,229.01,0.1875,105,Loyal Repeat
+CM-11815,Candace McMahon,Corporate,2014-11-14,2017-08-21,6,1673.89,214.46,0.12,131,Loyal Repeat
+CM-11935,Carlos Meador,Consumer,2015-09-24,2016-01-22,2,565.39,-43.73,0.2,708,At-Risk / Unprofitable
+CM-12115,Chad McGuire,Consumer,2015-03-29,2017-12-22,4,1661.61,409.07,0.0286,8,Standard Repeat
+CM-12160,Charles McCrossin,Consumer,2016-10-21,2017-12-04,6,2533.31,-394.37,0.2429,26,At-Risk / Unprofitable
+CM-12190,Charlotte Melton,Consumer,2015-09-18,2017-12-22,6,1475.14,91.2,0.0714,8,Loyal Repeat
+CM-12235,Chris McAfee,Consumer,2016-05-01,2016-12-10,5,2305.71,365.04,0.075,385,Loyal Repeat
+CM-12385,Christopher Martinez,Consumer,2015-03-16,2017-11-23,4,8954.02,3899.89,0.12,37,Standard Repeat
+CM-12445,Chuck Magee,Consumer,2014-06-09,2016-10-20,3,287.99,64.43,0.0778,436,Standard Repeat
+CM-12655,Corinna Mitchell,Home Office,2015-03-19,2017-12-03,6,6339.56,1572.46,0.072,27,VIP Champion
+CM-12715,Craig Molinari,Corporate,2014-03-07,2015-03-01,4,3984.45,176.31,0.3092,1035,Standard Repeat
+CP-12085,Cathy Prescott,Corporate,2014-12-04,2017-10-09,8,5402.25,427.03,0.1429,82,VIP Champion
+CP-12340,Christine Phan,Corporate,2014-03-17,2017-07-23,8,5888.27,-1850.3,0.2133,160,At-Risk / Unprofitable
+CR-12580,Clay Rozendal,Home Office,2016-04-18,2017-11-03,4,2148.85,74.4,0.1333,57,Standard Repeat
+CR-12625,Corey Roper,Home Office,2014-06-01,2016-09-16,3,475.9,144.76,0.0,470,Standard Repeat
+CR-12730,Craig Reiter,Consumer,2014-08-20,2017-10-13,4,1600.55,306.92,0.2667,78,Standard Repeat
+CR-12820,Cyra Reiten,Home Office,2015-01-24,2017-10-06,3,1397.87,83.27,0.1314,85,Standard Repeat
+CS-11845,Cari Sayre,Corporate,2014-12-14,2017-09-30,5,1278.95,185.38,0.275,91,Loyal Repeat
+CS-11860,Cari Schnelling,Consumer,2014-05-02,2017-07-21,6,537.63,105.83,0.2286,162,Loyal Repeat
+CS-11950,Carlos Soltero,Consumer,2014-06-08,2017-12-05,11,3036.55,-126.42,0.2636,25,At-Risk / Unprofitable
+CS-12130,Chad Sievert,Consumer,2014-08-05,2016-08-28,4,884.64,143.83,0.1143,489,Standard Repeat
+CS-12175,Charles Sheldon,Corporate,2014-08-12,2017-05-12,5,844.46,113.14,0.1625,232,Loyal Repeat
+CS-12250,Chris Selesnick,Corporate,2014-01-13,2017-12-04,12,2754.22,738.36,0.0571,26,Loyal Repeat
+CS-12355,Christine Sundaresam,Consumer,2014-08-15,2017-12-24,11,3202.16,831.94,0.0818,6,Loyal Repeat
+CS-12400,Christopher Schild,Home Office,2014-09-26,2017-12-28,9,3651.86,-342.8,0.2143,2,At-Risk / Unprofitable
+CS-12460,Chuck Sachs,Consumer,2017-07-03,2017-12-03,2,550.64,156.26,0.0667,27,Standard Repeat
+CS-12490,Cindy Schnelling,Corporate,2015-01-12,2016-11-01,4,1077.23,-302.88,0.25,424,At-Risk / Unprofitable
+CS-12505,Cindy Stewart,Consumer,2014-03-26,2017-11-02,6,5690.05,-6626.39,0.2,58,At-Risk / Unprofitable
+CT-11995,Carol Triggs,Consumer,2014-05-07,2017-09-25,8,3241.9,161.23,0.1611,96,Loyal Repeat
+CV-12295,Christina VanderZanden,Consumer,2014-03-28,2017-04-20,5,2830.63,493.09,0.0769,254,Loyal Repeat
+CV-12805,Cynthia Voltz,Corporate,2016-05-09,2017-12-25,9,2370.31,99.0,0.2432,5,Loyal Repeat
+CW-11905,Carl Weiss,Home Office,2014-06-09,2017-12-08,6,1136.59,370.83,0.0909,22,Loyal Repeat
+CY-12745,Craig Yedwab,Corporate,2014-12-12,2017-10-31,8,2900.03,60.65,0.2,60,Loyal Repeat
+Co-12640,Corey-Lock,Consumer,2014-06-20,2016-06-29,5,1300.08,205.63,0.175,549,Loyal Repeat
+DA-13450,Dianna Arnett,Home Office,2014-04-25,2017-01-12,4,156.76,56.79,0.125,352,Standard Repeat
+DB-12910,Daniel Byrd,Home Office,2014-10-24,2017-12-09,8,2171.6,431.37,0.1542,21,Loyal Repeat
+DB-12970,Darren Budd,Corporate,2014-11-12,2017-05-03,5,2839.23,213.0,0.1657,241,Loyal Repeat
+DB-13060,Dave Brooks,Consumer,2014-03-01,2017-12-14,7,4531.65,473.03,0.1846,16,Loyal Repeat
+DB-13120,David Bremer,Corporate,2015-05-01,2017-11-12,7,2973.09,-1421.77,0.1429,48,At-Risk / Unprofitable
+DB-13210,Dean Braden,Consumer,2015-03-22,2017-12-21,10,2332.58,169.97,0.1857,9,Loyal Repeat
+DB-13270,Deborah Brumfield,Home Office,2014-02-04,2017-11-07,8,4655.9,841.83,0.2077,53,Loyal Repeat
+DB-13360,Dennis Bolton,Home Office,2014-11-19,2017-04-10,5,1081.47,291.01,0.0833,264,Loyal Repeat
+DB-13405,Denny Blanton,Consumer,2015-08-08,2017-06-26,4,1711.69,438.91,0.0286,187,Standard Repeat
+DB-13555,Dorothy Badders,Corporate,2014-04-21,2017-09-14,7,3908.8,109.33,0.1514,107,Loyal Repeat
+DB-13615,Doug Bickford,Consumer,2014-09-30,2017-11-27,7,1989.05,438.8,0.1455,33,Loyal Repeat
+DB-13660,Duane Benoit,Consumer,2014-06-17,2017-12-18,7,1155.2,177.67,0.16,12,Loyal Repeat
+DC-12850,Dan Campbell,Consumer,2014-07-05,2017-11-23,9,3336.17,-1441.63,0.2111,37,At-Risk / Unprofitable
+DC-13285,Debra Catini,Consumer,2014-12-29,2017-12-07,5,1174.62,132.07,0.0786,23,Loyal Repeat
+DD-13570,Dorothy Dickinson,Consumer,2014-03-31,2017-11-19,6,269.54,36.43,0.2444,41,Loyal Repeat
+DE-13255,Deanra Eno,Home Office,2014-08-22,2016-01-11,5,2550.87,464.47,0.1111,719,Loyal Repeat
+DF-13135,David Flashing,Consumer,2014-10-04,2016-01-30,3,2390.53,-259.31,0.2833,700,At-Risk / Unprofitable
+DG-13300,Deirdre Greer,Corporate,2014-11-01,2017-11-28,5,3195.82,562.78,0.1,32,Loyal Repeat
+DH-13075,Dave Hallsten,Corporate,2014-11-21,2017-03-28,6,4932.87,1193.74,0.0783,277,Loyal Repeat
+DH-13675,Duane Huffman,Home Office,2014-08-12,2015-11-15,4,1043.1,116.67,0.1227,776,Standard Repeat
+DJ-13420,Denny Joy,Corporate,2014-12-08,2016-04-02,4,2012.52,483.04,0.0,637,Standard Repeat
+DJ-13510,Don Jones,Corporate,2014-08-17,2017-11-12,8,2501.69,345.25,0.0692,48,Loyal Repeat
+DJ-13630,Doug Jacobs,Consumer,2015-12-14,2017-12-18,3,3356.4,731.56,0.0625,12,Standard Repeat
+DK-12835,Damala Kotsonis,Corporate,2014-03-26,2017-12-09,12,3256.48,881.12,0.1778,21,Loyal Repeat
+DK-12895,Dana Kaydos,Consumer,2015-03-08,2017-11-15,5,4282.18,937.65,0.08,45,Loyal Repeat
+DK-12985,Darren Koutras,Consumer,2014-11-24,2017-12-23,5,1687.04,-107.35,0.1625,7,At-Risk / Unprofitable
+DK-13090,Dave Kipp,Consumer,2015-03-02,2017-11-18,7,2650.56,536.39,0.1385,42,Loyal Repeat
+DK-13150,David Kendrick,Corporate,2014-12-05,2017-12-20,2,797.83,249.94,0.12,10,Standard Repeat
+DK-13225,Dean Katz,Corporate,2014-03-14,2017-12-20,9,4802.39,209.9,0.1947,10,Loyal Repeat
+DK-13375,Dennis Kane,Consumer,2014-09-07,2017-12-11,8,3318.49,377.08,0.1087,19,Loyal Repeat
+DL-12865,Dan Lawera,Consumer,2014-06-29,2017-09-21,8,1503.11,322.24,0.15,100,Loyal Repeat
+DL-12925,Daniel Lacy,Consumer,2014-09-09,2017-11-03,6,3272.2,4.21,0.0357,57,Loyal Repeat
+DL-13315,Delfina Latchford,Consumer,2014-01-16,2017-12-08,8,1458.26,288.87,0.1824,22,Loyal Repeat
+DL-13330,Denise Leinenbach,Consumer,2014-06-23,2017-11-03,4,585.02,222.68,0.05,57,Standard Repeat
+DL-13495,Dionis Lloyd,Corporate,2015-12-25,2017-10-15,8,3539.32,-52.79,0.05,76,At-Risk / Unprofitable
+DM-12955,Dario Medina,Corporate,2014-09-30,2017-09-07,7,1322.03,108.76,0.1667,114,Loyal Repeat
+DM-13015,Darrin Martin,Consumer,2014-09-14,2017-11-03,7,6345.1,1677.39,0.23,57,VIP Champion
+DM-13345,Denise Monton,Corporate,2014-11-03,2017-12-08,8,4074.47,1319.06,0.1,22,Loyal Repeat
+DM-13525,Don Miller,Corporate,2014-07-05,2016-09-05,3,1376.79,199.77,0.17,481,Standard Repeat
+DN-13690,Duane Noonan,Consumer,2014-09-20,2017-05-27,7,2139.79,540.54,0.0182,217,Loyal Repeat
+DO-13435,Denny Ordway,Consumer,2014-10-03,2017-08-19,9,1300.03,-38.91,0.1577,133,At-Risk / Unprofitable
+DO-13645,Doug O'Connell,Consumer,2015-11-07,2017-12-04,7,1267.32,294.07,0.0909,26,Loyal Repeat
+DP-13000,Darren Powers,Consumer,2014-01-03,2017-08-26,9,1050.64,241.45,0.2118,126,Loyal Repeat
+DP-13105,Dave Poirier,Corporate,2015-08-22,2017-12-24,8,2215.0,563.18,0.1143,6,Loyal Repeat
+DP-13165,David Philippe,Consumer,2014-12-02,2015-10-10,2,1058.62,-40.94,0.15,812,At-Risk / Unprofitable
+DP-13390,Dennis Pardue,Home Office,2014-07-05,2017-01-06,9,5480.72,1571.83,0.1857,358,VIP Champion
+DR-12880,Dan Reichenbach,Corporate,2015-09-25,2017-12-27,9,6528.03,1641.86,0.1333,3,VIP Champion
+DR-12940,Daniel Raglin,Home Office,2014-03-28,2017-11-10,8,8350.87,2869.08,0.1538,50,VIP Champion
+DS-13030,Darrin Sayre,Home Office,2014-07-09,2017-09-28,4,1762.21,193.33,0.1395,93,Standard Repeat
+DS-13180,David Smith,Corporate,2014-04-28,2017-12-07,9,2881.81,163.7,0.1535,23,Loyal Repeat
+DV-13045,Darrin Van Huff,Corporate,2016-06-12,2017-12-11,5,1119.48,-427.18,0.1722,19,At-Risk / Unprofitable
+DV-13465,Dianna Vittorini,Consumer,2014-06-22,2017-12-01,6,3341.59,353.21,0.1133,29,Loyal Repeat
+DW-13195,David Wiener,Corporate,2014-01-18,2017-10-22,6,1080.75,-86.87,0.2444,69,At-Risk / Unprofitable
+DW-13480,Dianna Wilson,Home Office,2014-06-01,2017-05-27,5,5271.63,1348.76,0.0364,217,Loyal Repeat
+DW-13540,Don Weiss,Consumer,2016-02-27,2017-09-23,5,344.08,69.67,0.1778,98,Loyal Repeat
+DW-13585,Dorothy Wardle,Corporate,2014-08-24,2017-05-02,7,1204.85,-266.9,0.17,242,At-Risk / Unprofitable
+Dl-13600,Dorris liebe,Corporate,2014-03-30,2017-09-02,5,755.6,175.24,0.2167,119,Loyal Repeat
+Dp-13240,Dean percer,Home Office,2014-05-26,2017-10-07,11,7198.76,333.36,0.1862,84,VIP Champion
+EA-14035,Erin Ashbrook,Corporate,2014-09-13,2017-07-31,13,2846.7,-52.74,0.3,152,At-Risk / Unprofitable
+EB-13705,Ed Braxton,Corporate,2014-07-08,2017-11-12,9,3644.98,13.62,0.2583,48,Loyal Repeat
+EB-13750,Edward Becker,Corporate,2015-03-12,2017-11-25,10,3236.31,-80.29,0.145,35,At-Risk / Unprofitable
+EB-13840,Ellis Ballard,Corporate,2014-05-30,2017-10-01,5,4358.13,656.2,0.125,90,Loyal Repeat
+EB-13870,Emily Burns,Consumer,2014-05-05,2017-09-21,10,2767.22,261.53,0.2909,100,Loyal Repeat
+EB-13930,Eric Barreto,Consumer,2014-02-02,2017-07-22,5,944.6,0.6,0.1714,161,Loyal Repeat
+EB-13975,Erica Bern,Corporate,2016-01-04,2017-12-30,4,1643.26,162.88,0.2833,0,Standard Repeat
+EB-14110,Eugene Barchas,Consumer,2015-04-13,2017-09-08,6,3071.13,184.77,0.2091,113,Loyal Repeat
+EB-14170,Evan Bailliet,Consumer,2014-09-29,2017-10-09,6,1186.33,282.17,0.2286,82,Loyal Repeat
+EC-14050,Erin Creighton,Consumer,2014-12-17,2017-11-07,5,461.91,96.43,0.1,53,Loyal Repeat
+ED-13885,Emily Ducich,Home Office,2014-08-09,2017-08-17,8,3484.92,670.44,0.2143,135,Loyal Repeat
+EG-13900,Emily Grady,Consumer,2015-11-02,2017-12-08,5,1832.02,104.27,0.2,22,Loyal Repeat
+EH-13765,Edward Hooks,Corporate,2014-04-12,2017-08-17,12,10310.88,1393.52,0.0719,135,VIP Champion
+EH-13945,Eric Hoffmann,Consumer,2014-07-02,2017-05-27,8,684.17,53.54,0.2941,217,Loyal Repeat
+EH-13990,Erica Hackney,Consumer,2014-01-15,2016-11-20,6,825.95,150.38,0.0625,405,Loyal Repeat
+EH-14005,Erica Hernandez,Home Office,2014-05-13,2017-12-28,7,1219.53,-94.14,0.1727,2,At-Risk / Unprofitable
+EH-14125,Eugene Hildebrand,Home Office,2014-10-19,2017-07-31,10,3082.65,96.27,0.2056,152,Loyal Repeat
+EH-14185,Evan Henry,Consumer,2014-05-22,2017-09-16,6,923.88,242.11,0.2875,105,Loyal Repeat
+EJ-13720,Ed Jacobs,Consumer,2014-01-27,2017-03-03,4,2162.17,387.02,0.175,302,Standard Repeat
+EJ-14155,Eva Jacobs,Consumer,2014-03-03,2017-11-03,5,2656.69,451.88,0.0625,57,Loyal Repeat
+EK-13795,Eileen Kiefer,Home Office,2014-03-18,2017-11-16,4,1303.48,97.11,0.0875,44,Standard Repeat
+EL-13735,Ed Ludwig,Home Office,2016-04-22,2017-10-14,2,124.28,27.12,0.0,77,Standard Repeat
+EM-13810,Eleni McCrary,Corporate,2015-06-07,2017-08-20,5,2567.01,-133.83,0.1429,132,At-Risk / Unprofitable
+EM-13825,Elizabeth Moffitt,Corporate,2014-12-02,2017-11-05,8,2339.6,682.55,0.0625,55,Loyal Repeat
+EM-13960,Eric Murdock,Consumer,2015-10-01,2017-08-01,5,933.7,102.3,0.2333,151,Loyal Repeat
+EM-14065,Erin Mull,Consumer,2014-07-22,2017-11-13,4,228.99,40.15,0.25,47,Standard Repeat
+EM-14095,Eudokia Martin,Corporate,2015-08-07,2017-09-08,4,1041.04,240.24,0.1,113,Standard Repeat
+EM-14140,Eugene Moren,Home Office,2014-07-19,2017-11-12,6,4588.44,1319.37,0.0667,48,Loyal Repeat
+EM-14200,Evan Minnotte,Home Office,2015-12-20,2017-07-25,3,366.82,21.77,0.125,158,Standard Repeat
+EN-13780,Edward Nazzal,Consumer,2015-05-30,2017-03-18,4,2199.37,496.11,0.0444,287,Standard Repeat
+EP-13915,Emily Phan,Consumer,2014-07-06,2017-12-18,17,5478.06,144.96,0.1974,12,VIP Champion
+ER-13855,Elpida Rittenbach,Corporate,2015-12-21,2016-11-04,3,1245.79,-295.74,0.2,421,At-Risk / Unprofitable
+ES-14020,Erica Smith,Consumer,2014-09-20,2017-11-20,5,3510.46,1003.29,0.125,40,Loyal Repeat
+ES-14080,Erin Smith,Corporate,2014-10-02,2017-12-02,9,4657.92,246.67,0.26,28,Loyal Repeat
+FA-14230,Frank Atkinson,Corporate,2014-09-19,2017-09-24,7,2984.05,520.52,0.2588,97,Loyal Repeat
+FC-14245,Frank Carlisle,Home Office,2015-06-13,2017-10-21,7,3418.74,1217.17,0.1357,70,Loyal Repeat
+FC-14335,Fred Chung,Corporate,2014-10-10,2017-06-29,7,3889.37,714.29,0.16,184,Loyal Repeat
+FG-14260,Frank Gastineau,Home Office,2014-05-21,2017-11-26,7,1383.14,394.74,0.1182,34,Loyal Repeat
+FH-14275,Frank Hawley,Corporate,2014-04-06,2017-11-23,10,4256.27,1073.27,0.1286,37,Loyal Repeat
+FH-14350,Fred Harton,Consumer,2015-08-23,2017-06-01,4,2271.28,706.29,0.1071,212,Standard Repeat
+FH-14365,Fred Hopkins,Corporate,2014-10-20,2017-12-25,8,6987.2,2050.28,0.1385,5,VIP Champion
+FM-14215,Filia McAdams,Corporate,2014-03-11,2017-12-23,10,2456.64,249.68,0.0933,7,Loyal Repeat
+FM-14290,Frank Merwin,Home Office,2014-08-26,2017-11-24,9,3736.2,198.11,0.18,36,Loyal Repeat
+FM-14380,Fred McMath,Consumer,2015-07-12,2017-08-07,9,2523.27,191.49,0.1571,145,Loyal Repeat
+FO-14305,Frank Olsen,Consumer,2014-06-09,2017-11-22,10,2678.44,215.6,0.22,38,Loyal Repeat
+FP-14320,Frank Preis,Consumer,2014-12-07,2017-12-07,8,4046.75,406.45,0.1357,23,Loyal Repeat
+FW-14395,Fred Wasserman,Corporate,2015-03-22,2017-01-02,3,79.75,23.49,0.0,362,Standard Repeat
+GA-14515,George Ashbrook,Consumer,2014-05-18,2017-08-03,8,3919.78,840.9,0.0643,149,Loyal Repeat
+GA-14725,Guy Armstrong,Consumer,2014-02-11,2017-12-25,11,1398.38,136.71,0.1795,5,Loyal Repeat
+GB-14530,George Bell,Corporate,2014-04-28,2017-10-29,11,1568.44,7.84,0.17,62,Loyal Repeat
+GB-14575,Giulietta Baptist,Consumer,2015-06-12,2017-12-17,5,4716.29,1135.84,0.0375,13,Loyal Repeat
+GD-14590,Giulietta Dortch,Corporate,2014-05-05,2017-12-25,4,1888.07,230.94,0.1333,5,Standard Repeat
+GG-14650,Greg Guthrie,Corporate,2014-10-31,2017-11-17,9,2224.0,12.7,0.15,43,Loyal Repeat
+GH-14410,Gary Hansen,Home Office,2014-07-09,2017-10-16,9,2819.47,-576.83,0.2706,75,At-Risk / Unprofitable
+GH-14425,Gary Hwang,Consumer,2014-06-17,2017-11-10,4,4172.85,1176.42,0.19,50,Standard Repeat
+GH-14485,Gene Hale,Corporate,2015-10-08,2016-12-08,2,1361.24,-95.45,0.4667,387,At-Risk / Unprofitable
+GH-14665,Greg Hansen,Consumer,2015-11-17,2017-12-28,2,146.94,-5.81,0.24,2,At-Risk / Unprofitable
+GK-14620,Grace Kelly,Corporate,2014-06-25,2017-09-09,9,6497.27,1448.55,0.1571,112,VIP Champion
+GM-14440,Gary McGarr,Consumer,2014-03-21,2017-10-08,7,3582.82,347.27,0.1182,83,Loyal Repeat
+GM-14455,Gary Mitchum,Home Office,2014-04-11,2017-12-14,6,3078.62,793.28,0.1667,16,Loyal Repeat
+GM-14500,Gene McClure,Consumer,2014-08-09,2017-09-15,10,1255.68,441.32,0.1154,106,Loyal Repeat
+GM-14680,Greg Matthias,Consumer,2014-05-10,2017-07-31,6,3163.63,35.49,0.1455,152,Loyal Repeat
+GM-14695,Greg Maxwell,Corporate,2014-04-05,2017-09-04,3,6049.97,188.72,0.0545,117,Standard Repeat
+GP-14740,Guy Phonely,Corporate,2014-04-06,2015-11-26,2,236.53,31.84,0.14,765,Standard Repeat
+GR-14560,Georgia Rosenberg,Corporate,2014-11-19,2014-11-21,2,1284.38,359.83,0.0,1135,Standard Repeat
+GT-14635,Grant Thornton,Corporate,2014-06-06,2017-11-04,3,9351.21,-4108.66,0.25,56,At-Risk / Unprofitable
+GT-14710,Greg Tran,Consumer,2014-05-23,2017-11-24,11,11820.12,2163.43,0.1,36,VIP Champion
+GT-14755,Guy Thornton,Consumer,2015-02-18,2017-11-26,4,226.44,-6.14,0.2,34,At-Risk / Unprofitable
+GW-14605,Giulietta Weimer,Consumer,2014-03-01,2017-12-02,7,2189.02,-268.54,0.1556,28,At-Risk / Unprofitable
+GZ-14470,Gary Zandusky,Consumer,2014-08-05,2017-12-23,9,4355.15,1087.75,0.0786,7,Loyal Repeat
+GZ-14545,George Zrebassa,Corporate,2014-09-28,2017-07-26,4,2454.62,828.66,0.04,157,Standard Repeat
+HA-14905,Helen Abelman,Consumer,2014-06-30,2017-10-22,7,2163.3,270.86,0.23,69,Loyal Repeat
+HA-14920,Helen Andreada,Consumer,2014-10-11,2017-12-10,8,2584.16,99.14,0.2,20,Loyal Repeat
+HD-14785,Harold Dahlen,Home Office,2014-05-11,2015-11-22,3,251.36,-135.88,0.3,769,At-Risk / Unprofitable
+HE-14800,Harold Engle,Corporate,2016-01-30,2017-12-18,4,883.53,274.4,0.0182,12,Standard Repeat
+HF-14995,Herbert Flentye,Consumer,2014-05-26,2017-12-09,7,2533.16,-13.88,0.1316,21,At-Risk / Unprofitable
+HG-14845,Harry Greene,Consumer,2014-04-29,2017-11-06,5,785.63,147.0,0.19,54,Loyal Repeat
+HG-14965,Henry Goldwyn,Corporate,2014-09-20,2017-12-07,12,3247.64,-2797.96,0.1706,23,At-Risk / Unprofitable
+HG-15025,Hunter Glantz,Consumer,2014-10-14,2017-12-24,7,3690.28,804.61,0.1727,6,Loyal Repeat
+HH-15010,Hilary Holden,Corporate,2014-08-29,2017-10-19,2,218.67,86.73,0.0333,72,Standard Repeat
+HJ-14875,Heather Jas,Home Office,2015-04-13,2017-08-26,5,358.1,98.65,0.1,126,Loyal Repeat
+HK-14890,Heather Kirkland,Corporate,2014-06-10,2017-08-01,8,4877.78,956.95,0.2133,151,Loyal Repeat
+HL-15040,Hunter Lopez,Consumer,2014-01-20,2017-11-17,6,12873.3,5622.43,0.0182,43,VIP Champion
+HM-14860,Harry Marie,Corporate,2014-07-21,2017-12-28,10,8236.76,2437.98,0.231,2,VIP Champion
+HM-14980,Henry MacAllister,Consumer,2015-10-02,2017-04-27,4,736.28,117.28,0.1714,247,Standard Repeat
+HP-14815,Harold Pawlan,Home Office,2014-05-06,2017-11-30,7,1990.31,373.86,0.3,30,Loyal Repeat
+HR-14770,Hallie Redmond,Home Office,2014-03-01,2017-12-17,5,1299.29,185.58,0.0462,13,Loyal Repeat
+HR-14830,Harold Ryan,Corporate,2014-11-24,2017-07-24,7,5248.79,1196.95,0.1,159,VIP Champion
+HW-14935,Helen Wasserman,Corporate,2015-09-27,2017-09-04,8,9300.25,2164.16,0.045,117,VIP Champion
+HZ-14950,Henia Zydlo,Consumer,2016-03-14,2017-11-25,5,886.52,-130.39,0.2,35,At-Risk / Unprofitable
+IG-15085,Ivan Gibson,Consumer,2014-10-18,2017-10-20,4,744.57,320.5,0.0286,71,Standard Repeat
+IL-15100,Ivan Liston,Consumer,2014-08-01,2017-08-10,7,5040.74,1121.94,0.0714,142,VIP Champion
+IM-15055,Ionia McGrath,Consumer,2014-01-23,2016-11-16,3,2872.63,975.77,0.1,409,Standard Repeat
+IM-15070,Irene Maddox,Consumer,2014-12-19,2016-12-05,7,4930.47,514.65,0.1667,390,Loyal Repeat
+JA-15970,Joseph Airdo,Consumer,2014-09-17,2017-09-29,8,6491.03,-819.42,0.2125,92,At-Risk / Unprofitable
+JB-15400,Jennifer Braxton,Corporate,2014-09-14,2017-12-23,10,1791.61,156.05,0.2063,7,Loyal Repeat
+JB-15925,Joni Blumstein,Consumer,2014-12-05,2015-12-24,3,900.55,-286.98,0.3,737,At-Risk / Unprofitable
+JB-16000,Joy Bell-,Consumer,2016-01-10,2017-11-17,7,644.12,126.76,0.0743,43,Loyal Repeat
+JB-16045,Julia Barnett,Home Office,2015-05-03,2017-12-23,5,2518.12,201.52,0.1889,7,Loyal Repeat
+JC-15340,Jasper Cacioppo,Consumer,2014-01-28,2017-09-07,4,71.26,-0.36,0.225,114,At-Risk / Unprofitable
+JC-15385,Jenna Caffey,Consumer,2017-07-08,2017-07-08,1,1058.11,502.92,0.05,175,One-Time Buyer
+JC-15775,John Castell,Consumer,2014-09-14,2017-07-25,9,2772.05,279.57,0.1219,158,Loyal Repeat
+JC-16105,Julie Creighton,Corporate,2014-11-18,2017-11-03,5,858.58,201.6,0.0444,57,Loyal Repeat
+JD-15790,John Dryer,Consumer,2015-04-02,2017-09-04,5,2152.35,-266.55,0.1714,117,At-Risk / Unprofitable
+JD-15895,Jonathan Doherty,Corporate,2014-03-26,2016-12-01,11,7610.86,1050.27,0.075,394,VIP Champion
+JD-16015,Joy Daniels,Consumer,2014-10-04,2017-09-09,6,385.43,26.76,0.3091,112,Loyal Repeat
+JD-16060,Julia Dunbar,Consumer,2014-09-24,2017-03-05,3,695.44,111.11,0.05,300,Standard Repeat
+JD-16150,Justin Deggeller,Corporate,2014-11-16,2017-11-19,8,8828.03,1619.52,0.0559,41,VIP Champion
+JE-15475,Jeremy Ellison,Consumer,2015-03-16,2017-06-20,6,1388.68,276.22,0.1846,193,Loyal Repeat
+JE-15610,Jim Epp,Corporate,2014-10-14,2017-11-12,7,7754.98,1623.4,0.16,48,VIP Champion
+JE-15715,Joe Elijah,Consumer,2014-08-25,2017-11-14,10,8697.84,1262.29,0.3227,46,VIP Champion
+JE-15745,Joel Eaton,Consumer,2014-06-22,2017-11-09,13,6760.81,221.8,0.1457,51,VIP Champion
+JE-16165,Justin Ellison,Corporate,2016-12-05,2017-12-10,3,2697.25,789.65,0.0286,20,Standard Repeat
+JF-15190,Jamie Frazer,Consumer,2014-11-15,2017-10-26,7,2279.59,575.13,0.1211,65,Loyal Repeat
+JF-15295,Jason Fortune-,Consumer,2014-03-14,2017-05-19,5,955.12,97.29,0.1143,225,Loyal Repeat
+JF-15355,Jay Fein,Consumer,2015-10-23,2017-09-16,6,1911.84,330.2,0.075,105,Loyal Repeat
+JF-15415,Jennifer Ferguson,Consumer,2014-06-17,2017-12-28,6,2371.45,635.64,0.0714,2,Loyal Repeat
+JF-15490,Jeremy Farry,Consumer,2014-10-19,2017-08-31,11,1082.92,-18.07,0.1467,121,At-Risk / Unprofitable
+JF-15565,Jill Fjeld,Consumer,2014-10-11,2017-11-06,8,4198.33,1073.21,0.175,54,Loyal Repeat
+JG-15115,Jack Garza,Consumer,2014-09-21,2015-12-03,3,2358.68,684.19,0.2429,758,Standard Repeat
+JG-15160,James Galang,Consumer,2014-05-30,2017-12-29,11,6366.39,1415.67,0.1111,1,VIP Champion
+JG-15310,Jason Gross,Corporate,2016-03-03,2017-12-28,6,2240.58,3.8,0.2545,2,Loyal Repeat
+JG-15805,John Grady,Corporate,2014-04-05,2017-05-21,6,1507.02,206.1,0.0667,223,Loyal Repeat
+JH-15430,Jennifer Halladay,Consumer,2014-02-24,2017-12-25,4,309.28,-24.08,0.3143,5,At-Risk / Unprofitable
+JH-15820,John Huston,Consumer,2014-05-19,2017-07-09,6,528.91,26.08,0.15,174,Loyal Repeat
+JH-15910,Jonathan Howell,Consumer,2015-06-12,2017-11-19,7,959.48,-13.55,0.1444,41,At-Risk / Unprofitable
+JH-15985,Joseph Holt,Consumer,2014-08-09,2017-12-01,6,7955.0,-644.7,0.0857,29,At-Risk / Unprofitable
+JH-16180,Justin Hirsh,Consumer,2015-05-25,2016-11-21,4,2256.39,-96.95,0.22,404,At-Risk / Unprofitable
+JJ-15445,Jennifer Jackson,Consumer,2015-03-05,2016-09-03,5,709.18,200.56,0.0667,483,Loyal Repeat
+JJ-15760,Joel Jenkins,Home Office,2015-10-05,2015-12-08,2,195.0,34.45,0.0667,753,Standard Repeat
+JK-15205,Jamie Kunitz,Consumer,2014-07-11,2017-10-30,5,4427.14,1219.98,0.1308,61,Loyal Repeat
+JK-15325,Jason Klamczynski,Corporate,2014-11-21,2017-03-18,3,383.81,55.33,0.1,287,Standard Repeat
+JK-15370,Jay Kimmel,Consumer,2014-04-11,2017-11-16,8,2709.63,330.28,0.1235,44,Loyal Repeat
+JK-15625,Jim Karlsson,Consumer,2014-05-31,2017-10-30,7,3760.03,750.95,0.1167,61,Loyal Repeat
+JK-15640,Jim Kriz,Home Office,2014-09-19,2017-07-03,9,4760.43,1172.53,0.1,180,Loyal Repeat
+JK-15730,Joe Kamberova,Consumer,2014-11-18,2017-10-07,10,4867.2,55.05,0.3325,84,Loyal Repeat
+JK-16090,Juliana Krohn,Consumer,2015-04-21,2017-12-02,3,3747.67,586.66,0.2,28,Standard Repeat
+JK-16120,Julie Kriz,Home Office,2014-11-02,2017-09-04,10,2932.48,122.66,0.2059,117,Loyal Repeat
+JL-15130,Jack Lebron,Consumer,2014-07-18,2017-12-22,6,1214.96,-207.8,0.2667,8,At-Risk / Unprofitable
+JL-15175,James Lanier,Home Office,2014-12-31,2017-12-24,5,1571.52,209.28,0.2143,6,Loyal Repeat
+JL-15235,Janet Lee,Consumer,2014-05-25,2017-09-02,5,2203.7,54.52,0.22,119,Loyal Repeat
+JL-15505,Jeremy Lonsdale,Consumer,2014-11-14,2017-11-11,6,3173.87,591.72,0.0706,49,Loyal Repeat
+JL-15835,John Lee,Consumer,2014-04-18,2017-12-09,11,9799.92,228.91,0.0882,21,VIP Champion
+JL-15850,John Lucas,Consumer,2014-07-22,2016-04-25,6,2725.26,779.9,0.2364,614,Loyal Repeat
+JM-15250,Janet Martin,Consumer,2016-03-29,2017-11-23,6,3159.12,19.82,0.2895,37,Loyal Repeat
+JM-15265,Janet Molinari,Corporate,2014-08-25,2017-11-23,5,1804.15,502.61,0.1385,37,Loyal Repeat
+JM-15535,Jessica Myrick,Consumer,2014-09-13,2017-09-19,7,1733.44,356.54,0.09,102,Loyal Repeat
+JM-15580,Jill Matthias,Consumer,2016-04-14,2017-12-30,5,303.95,113.12,0.1143,0,Loyal Repeat
+JM-15655,Jim Mitchum,Corporate,2014-04-08,2017-12-22,5,864.95,117.2,0.1583,8,Loyal Repeat
+JM-15865,John Murray,Consumer,2014-11-19,2017-09-12,7,7625.08,1574.62,0.1846,109,VIP Champion
+JM-16195,Justin MacKendrick,Consumer,2014-04-30,2017-11-03,10,2833.93,754.11,0.0632,57,Loyal Repeat
+JO-15145,Jack O'Briant,Corporate,2014-01-06,2017-11-03,9,3254.95,581.4,0.0731,57,Loyal Repeat
+JO-15280,Jas O'Carroll,Consumer,2014-03-31,2017-09-29,6,1934.27,202.14,0.1727,92,Loyal Repeat
+JO-15550,Jesus Ocampo,Home Office,2015-03-19,2017-05-29,5,1090.84,167.67,0.2364,215,Loyal Repeat
+JP-15460,Jennifer Patt,Corporate,2014-08-24,2017-11-23,7,1669.13,429.75,0.14,37,Loyal Repeat
+JP-15520,Jeremy Pistek,Consumer,2014-08-22,2017-12-22,7,3635.59,757.18,0.0594,8,Loyal Repeat
+JP-16135,Julie Prescott,Home Office,2014-09-23,2017-09-19,9,1707.71,309.71,0.1538,102,Loyal Repeat
+JR-15670,Jim Radford,Consumer,2015-12-24,2016-05-16,2,1156.66,-785.16,0.3,593,At-Risk / Unprofitable
+JR-15700,Jocasta Rupert,Consumer,2017-10-23,2017-10-23,1,863.88,107.98,0.2,68,One-Time Buyer
+JR-16210,Justin Ritter,Corporate,2015-09-18,2017-11-27,5,2201.69,452.37,0.22,33,Loyal Repeat
+JS-15595,Jill Stevenson,Corporate,2014-03-03,2017-09-02,4,1417.65,-175.55,0.3125,119,At-Risk / Unprofitable
+JS-15685,Jim Sink,Corporate,2016-06-14,2017-11-18,4,1131.06,-54.87,0.2091,42,At-Risk / Unprofitable
+JS-15880,John Stevenson,Consumer,2014-04-08,2016-07-14,5,3868.02,564.98,0.1467,534,Loyal Repeat
+JS-15940,Joni Sundaresam,Home Office,2014-05-03,2016-09-23,5,469.17,-327.93,0.3375,463,At-Risk / Unprofitable
+JS-16030,Joy Smith,Consumer,2014-02-27,2017-12-02,6,2516.49,-311.26,0.1833,28,At-Risk / Unprofitable
+JW-15220,Jane Waco,Corporate,2015-04-30,2017-11-18,6,7721.71,2173.71,0.0714,42,VIP Champion
+JW-15955,Joni Wasserman,Consumer,2015-08-16,2017-12-25,7,1244.09,-29.58,0.0818,5,At-Risk / Unprofitable
+JW-16075,Julia West,Consumer,2015-03-21,2016-09-25,4,1428.73,154.06,0.3286,461,Standard Repeat
+KA-16525,Kelly Andreada,Consumer,2014-03-11,2017-11-24,7,1519.51,234.92,0.0545,36,Loyal Repeat
+KB-16240,Karen Bern,Corporate,2014-03-31,2017-12-26,7,3152.61,763.91,0.15,4,Loyal Repeat
+KB-16315,Karl Braun,Consumer,2014-08-26,2017-03-09,9,1569.46,49.72,0.1955,296,Loyal Repeat
+KB-16405,Katrina Bavinger,Home Office,2015-11-20,2017-09-04,3,908.82,274.3,0.0444,117,Standard Repeat
+KB-16585,Ken Black,Corporate,2014-04-04,2017-05-14,12,2744.74,579.36,0.1087,230,Loyal Repeat
+KB-16600,Ken Brennan,Corporate,2014-12-30,2017-12-29,7,983.92,293.55,0.2667,1,Loyal Repeat
+KC-16255,Karen Carlisle,Corporate,2014-09-08,2016-11-18,6,2120.95,846.12,0.02,407,Loyal Repeat
+KC-16540,Kelly Collister,Consumer,2015-11-02,2017-09-24,4,3908.26,709.42,0.2,97,Standard Repeat
+KC-16675,Kimberly Carter,Corporate,2014-12-13,2017-11-03,4,1146.05,156.78,0.0857,57,Standard Repeat
+KD-16270,Karen Daniels,Consumer,2014-11-11,2016-09-02,5,8282.36,1107.7,0.1875,484,Loyal Repeat
+KD-16345,Katherine Ducich,Consumer,2014-09-02,2017-11-19,6,1888.96,328.59,0.13,41,Loyal Repeat
+KD-16495,Keith Dawkins,Corporate,2014-09-28,2017-09-09,12,8181.26,3038.63,0.0875,112,VIP Champion
+KD-16615,Ken Dana,Corporate,2015-09-13,2017-03-16,5,2243.51,539.72,0.1077,289,Loyal Repeat
+KE-16420,Katrina Edelman,Corporate,2014-04-03,2017-12-04,8,1686.73,397.88,0.2147,26,Loyal Repeat
+KF-16285,Karen Ferguson,Home Office,2014-09-26,2017-09-24,7,10604.27,1660.14,0.0333,97,VIP Champion
+KH-16330,Katharine Harms,Corporate,2014-04-01,2017-11-20,8,3312.86,454.79,0.1389,40,Loyal Repeat
+KH-16360,Katherine Hughes,Consumer,2014-04-29,2017-12-29,6,3100.61,528.21,0.15,1,Loyal Repeat
+KH-16510,Keith Herrera,Consumer,2014-08-15,2017-12-08,7,5952.86,656.12,0.1087,22,VIP Champion
+KH-16630,Ken Heidel,Corporate,2014-11-01,2017-11-02,9,3918.97,727.38,0.1059,58,Loyal Repeat
+KH-16690,Kristen Hastings,Corporate,2014-03-21,2017-12-28,7,5990.8,1227.51,0.1267,2,VIP Champion
+KL-16555,Kelly Lampkin,Corporate,2014-06-15,2017-12-14,8,5016.49,-182.78,0.2955,16,At-Risk / Unprofitable
+KL-16645,Ken Lonsdale,Consumer,2014-07-25,2017-11-13,12,14175.23,806.85,0.2,47,VIP Champion
+KM-16225,Kalyca Meade,Corporate,2015-07-06,2017-12-16,6,2260.96,635.11,0.0211,14,Loyal Repeat
+KM-16375,Katherine Murray,Home Office,2014-07-20,2017-11-04,8,5620.19,973.79,0.14,56,VIP Champion
+KM-16660,Khloe Miller,Consumer,2014-12-22,2017-12-15,5,453.54,91.14,0.0444,15,Loyal Repeat
+KM-16720,Kunst Miller,Consumer,2014-03-30,2017-12-02,8,4909.47,745.77,0.0893,28,Loyal Repeat
+KN-16390,Katherine Nockton,Corporate,2014-12-02,2017-12-11,9,2617.27,-151.15,0.2176,19,At-Risk / Unprofitable
+KN-16450,Kean Nguyen,Corporate,2014-04-12,2017-11-08,5,2171.96,114.31,0.2813,52,Loyal Repeat
+KN-16705,Kristina Nunn,Home Office,2014-03-02,2017-09-23,8,2280.58,329.76,0.12,98,Loyal Repeat
+KS-16300,Karen Seio,Corporate,2015-01-13,2017-03-10,3,88.47,0.11,0.275,295,Standard Repeat
+KT-16465,Kean Takahito,Consumer,2014-09-08,2016-12-04,7,3057.1,254.0,0.2286,391,Loyal Repeat
+KT-16480,Kean Thornton,Consumer,2014-03-10,2017-09-21,10,4642.09,194.07,0.1477,100,Loyal Repeat
+KW-16435,Katrina Willman,Consumer,2015-08-24,2017-09-25,5,4416.52,1756.13,0.11,96,Loyal Repeat
+KW-16570,Kelly Williams,Consumer,2014-09-30,2015-11-20,4,449.1,107.93,0.04,771,Standard Repeat
+LA-16780,Laura Armstrong,Corporate,2014-04-29,2017-07-29,11,8673.22,2059.12,0.1154,154,VIP Champion
+LB-16735,Larry Blacks,Consumer,2016-07-25,2017-11-12,3,50.19,18.65,0.2667,48,Standard Repeat
+LB-16795,Laurel Beltran,Home Office,2014-04-23,2017-07-31,8,4704.3,-40.13,0.2348,152,At-Risk / Unprofitable
+LC-16870,Lena Cacioppo,Consumer,2015-05-03,2017-12-03,8,2580.7,-188.25,0.24,27,At-Risk / Unprofitable
+LC-16885,Lena Creighton,Consumer,2014-04-25,2017-12-14,12,7663.13,1288.35,0.1565,16,VIP Champion
+LC-16930,Linda Cazamias,Corporate,2014-02-20,2017-11-19,8,4492.95,288.27,0.1714,41,Loyal Repeat
+LC-16960,Lindsay Castell,Home Office,2015-02-23,2016-10-20,4,3246.63,299.48,0.2857,436,Standard Repeat
+LC-17050,Liz Carlisle,Consumer,2014-01-31,2017-11-06,5,2095.06,86.78,0.2722,54,Loyal Repeat
+LC-17140,Logan Currie,Consumer,2014-09-09,2017-12-17,9,2633.58,231.13,0.1842,13,Loyal Repeat
+LD-16855,Lela Donovan,Corporate,2016-06-26,2016-06-26,1,5.3,0.46,0.2,552,One-Time Buyer
+LD-17005,Lisa DeCherney,Consumer,2014-09-29,2016-11-11,4,1961.93,557.17,0.0286,414,Standard Repeat
+LE-16810,Laurel Elliston,Consumer,2014-05-27,2017-12-09,6,1469.45,161.76,0.2556,21,Loyal Repeat
+LF-17185,Luke Foster,Consumer,2014-07-26,2017-12-08,7,3930.51,-3583.98,0.3188,22,At-Risk / Unprofitable
+LH-16750,Larry Hughes,Consumer,2014-09-21,2017-08-01,3,287.43,12.63,0.3667,151,Standard Repeat
+LH-16900,Lena Hernandez,Consumer,2014-08-19,2017-12-09,9,2295.33,526.07,0.1267,21,Loyal Repeat
+LH-17020,Lisa Hazard,Consumer,2014-09-08,2017-05-05,4,318.24,-242.74,0.4667,239,At-Risk / Unprofitable
+LH-17155,Logan Haushalter,Consumer,2014-12-12,2016-12-10,9,1739.69,316.52,0.0789,385,Loyal Repeat
+LL-16840,Lauren Leatherbury,Consumer,2014-04-29,2017-04-25,6,2741.2,560.01,0.0167,249,Loyal Repeat
+LM-17065,Liz MacKendrick,Consumer,2014-06-27,2016-12-04,5,1346.77,-44.88,0.0571,391,At-Risk / Unprofitable
+LO-17170,Lori Olson,Corporate,2015-02-06,2017-12-28,5,644.35,150.17,0.2556,2,Loyal Repeat
+LP-17080,Liz Pelletier,Consumer,2014-06-24,2017-11-20,4,756.61,110.78,0.1111,40,Standard Repeat
+LP-17095,Liz Preis,Consumer,2016-06-06,2017-12-21,7,3653.4,338.45,0.1867,9,Loyal Repeat
+LR-16915,Lena Radford,Consumer,2014-08-08,2017-12-04,6,5142.89,535.48,0.175,26,VIP Champion
+LR-17035,Lisa Ryan,Corporate,2014-09-07,2017-08-20,5,1879.31,-382.81,0.275,132,At-Risk / Unprofitable
+LS-16945,Linda Southworth,Corporate,2015-04-25,2017-07-05,6,2845.27,-318.77,0.3071,178,At-Risk / Unprofitable
+LS-16975,Lindsay Shagiari,Home Office,2014-10-20,2017-12-10,9,2988.67,262.64,0.2818,20,Loyal Repeat
+LS-17200,Luke Schmidt,Corporate,2014-10-18,2017-09-25,6,1010.26,244.2,0.2,96,Loyal Repeat
+LS-17230,Lycoris Saunders,Consumer,2014-01-06,2015-11-14,3,368.88,39.2,0.1167,777,Standard Repeat
+LS-17245,Lynn Smith,Consumer,2014-10-16,2017-11-26,6,1008.14,348.36,0.0833,34,Loyal Repeat
+LT-16765,Larry Tron,Consumer,2014-09-01,2017-12-04,3,329.88,59.04,0.1333,26,Standard Repeat
+LT-17110,Liz Thompson,Consumer,2014-06-01,2017-11-26,8,2936.25,320.97,0.2464,34,Loyal Repeat
+LW-16825,Laurel Workman,Corporate,2014-05-30,2017-10-03,5,2238.06,32.58,0.2067,88,Loyal Repeat
+LW-16990,Lindsay Williams,Corporate,2016-05-05,2017-11-27,6,3230.31,662.83,0.1091,33,Loyal Repeat
+LW-17125,Liz Willingham,Consumer,2014-09-11,2017-06-08,3,1259.04,192.63,0.0,205,Standard Repeat
+LW-17215,Luke Weiss,Consumer,2014-09-12,2017-12-09,7,5420.51,837.24,0.1667,21,VIP Champion
+MA-17560,Matt Abelman,Home Office,2014-08-08,2017-10-27,11,4299.16,1240.23,0.0941,64,Loyal Repeat
+MA-17995,Michelle Arnett,Home Office,2014-09-20,2017-06-27,6,2453.28,280.78,0.0417,186,Loyal Repeat
+MB-17305,Maria Bertelson,Consumer,2014-08-08,2017-11-12,10,1548.7,212.43,0.1737,48,Loyal Repeat
+MB-18085,Mick Brown,Consumer,2014-01-05,2017-11-16,7,1428.23,117.81,0.2,44,Loyal Repeat
+MC-17275,Marc Crier,Consumer,2014-09-08,2017-10-15,8,2725.98,461.0,0.1308,76,Loyal Repeat
+MC-17425,Mark Cousins,Corporate,2014-05-30,2016-11-26,5,4432.14,1802.39,0.12,399,Loyal Repeat
+MC-17575,Matt Collins,Consumer,2014-12-02,2017-12-03,8,1303.89,210.75,0.2909,27,Loyal Repeat
+MC-17590,Matt Collister,Corporate,2014-05-20,2017-11-09,6,2426.07,288.98,0.1706,51,Loyal Repeat
+MC-17605,Matt Connell,Corporate,2014-03-19,2017-09-09,8,2258.19,195.45,0.2222,112,Loyal Repeat
+MC-17635,Matthew Clasen,Corporate,2014-11-28,2017-06-24,4,795.15,-247.94,0.175,189,At-Risk / Unprofitable
+MC-17845,Michael Chen,Consumer,2014-07-05,2017-12-29,7,3805.71,698.42,0.1,1,Loyal Repeat
+MC-18100,Mick Crebagga,Consumer,2014-06-18,2017-11-19,10,2218.98,-64.17,0.2684,41,At-Risk / Unprofitable
+MC-18130,Mike Caudle,Corporate,2014-09-19,2016-12-26,5,1582.0,121.76,0.0545,369,Loyal Repeat
+MD-17350,Maribeth Dona,Consumer,2014-11-05,2017-09-04,7,3766.38,-241.95,0.3294,117,At-Risk / Unprofitable
+MD-17860,Michael Dominguez,Corporate,2014-12-02,2017-11-24,5,1204.91,-4.04,0.2875,36,At-Risk / Unprofitable
+ME-17320,Maria Etezadi,Home Office,2014-01-06,2017-11-18,10,10663.73,1859.47,0.1318,42,VIP Champion
+ME-17725,Max Engle,Consumer,2014-07-12,2017-12-02,8,1908.45,77.81,0.2246,28,Loyal Repeat
+ME-18010,Michelle Ellison,Corporate,2014-07-21,2017-09-29,4,1256.94,107.36,0.1667,92,Standard Repeat
+MF-17665,Maureen Fritzler,Corporate,2014-12-30,2016-11-04,5,937.04,-341.53,0.1375,421,At-Risk / Unprofitable
+MF-18250,Monica Federle,Corporate,2014-09-15,2017-12-23,5,1758.3,456.86,0.0667,7,Loyal Repeat
+MG-17650,Matthew Grinstein,Home Office,2014-08-09,2017-12-01,7,3785.28,341.9,0.1286,29,Loyal Repeat
+MG-17680,Maureen Gastineau,Home Office,2014-10-22,2017-09-29,4,2350.19,25.89,0.225,92,Standard Repeat
+MG-17695,Maureen Gnade,Consumer,2014-12-26,2016-06-23,3,1342.28,-398.79,0.2571,555,At-Risk / Unprofitable
+MG-17875,Michael Grace,Home Office,2014-02-23,2017-09-05,5,1242.83,-470.77,0.2429,116,At-Risk / Unprofitable
+MG-17890,Michael Granlund,Home Office,2014-12-29,2017-09-22,9,776.38,171.74,0.1192,99,Loyal Repeat
+MG-18145,Mike Gockenbach,Consumer,2014-03-29,2017-10-07,4,3061.54,-93.6,0.1875,84,At-Risk / Unprofitable
+MG-18205,Mitch Gastineau,Corporate,2017-04-10,2017-04-10,1,16.74,-1.25,0.45,264,At-Risk / Unprofitable
+MH-17290,Marc Harrigan,Home Office,2014-04-26,2017-09-02,6,2394.03,28.76,0.1885,119,Loyal Repeat
+MH-17440,Mark Haberlin,Corporate,2014-02-04,2016-12-19,4,400.02,61.43,0.0778,376,Standard Repeat
+MH-17455,Mark Hamilton,Consumer,2014-07-11,2017-10-06,8,2456.18,484.77,0.1636,85,Loyal Repeat
+MH-17620,Matt Hagelstein,Corporate,2015-12-05,2017-07-28,4,1252.8,122.36,0.2333,155,Standard Repeat
+MH-17785,Maya Herman,Corporate,2014-05-27,2017-09-23,7,2203.78,238.56,0.0727,98,Loyal Repeat
+MH-18025,Michelle Huthwaite,Consumer,2014-07-08,2017-11-11,5,2984.95,476.9,0.13,49,Loyal Repeat
+MH-18115,Mick Hernandez,Home Office,2016-08-23,2017-12-25,9,5503.09,170.97,0.1682,5,VIP Champion
+MJ-17740,Max Jones,Consumer,2015-06-09,2017-12-08,7,6320.75,1054.55,0.2133,22,VIP Champion
+MK-17905,Michael Kennedy,Corporate,2014-11-18,2017-12-02,8,2302.37,-405.36,0.3,28,At-Risk / Unprofitable
+MK-18160,Mike Kennedy,Consumer,2014-12-19,2017-05-04,4,1031.6,227.83,0.0818,240,Standard Repeat
+ML-17395,Marina Lichtenstein,Corporate,2014-02-14,2017-10-22,9,2722.84,684.92,0.1725,69,Loyal Repeat
+ML-17410,Maris LaWare,Consumer,2014-11-14,2017-11-06,6,2921.5,-76.18,0.1667,54,At-Risk / Unprofitable
+ML-17755,Max Ludwig,Home Office,2016-08-04,2017-12-01,7,2071.91,409.51,0.1077,29,Loyal Repeat
+ML-18040,Michelle Lonsdale,Corporate,2017-03-26,2017-10-12,3,742.08,138.72,0.25,79,Standard Repeat
+ML-18265,Muhammed Lee,Consumer,2015-05-31,2017-09-21,2,162.23,42.66,0.0667,100,Standard Repeat
+MM-17260,Magdelene Morse,Consumer,2014-05-28,2017-07-15,4,1314.02,178.4,0.1333,168,Standard Repeat
+MM-17920,Michael Moore,Consumer,2014-01-13,2017-12-23,11,3794.08,82.13,0.1812,7,Loyal Repeat
+MM-18055,Michelle Moray,Consumer,2014-04-11,2017-10-30,8,2749.88,-520.34,0.2105,61,At-Risk / Unprofitable
+MM-18280,Muhammed MacIntyre,Corporate,2014-01-20,2017-10-06,9,775.41,58.89,0.1417,85,Loyal Repeat
+MN-17935,Michael Nguyen,Consumer,2014-02-16,2017-11-26,6,2477.95,290.82,0.26,34,Loyal Repeat
+MO-17500,Mary O'Rourke,Consumer,2014-11-28,2017-10-19,4,922.49,59.36,0.22,72,Standard Repeat
+MO-17800,Meg O'Connel,Home Office,2015-09-17,2017-09-17,8,1687.03,169.34,0.1636,104,Loyal Repeat
+MO-17950,Michael Oakman,Consumer,2015-04-02,2017-07-03,2,154.29,-82.01,0.35,180,At-Risk / Unprofitable
+MP-17470,Mark Packer,Home Office,2014-03-30,2016-01-11,7,3206.13,600.29,0.1214,719,Loyal Repeat
+MP-17965,Michael Paige,Corporate,2015-04-18,2017-10-19,9,3983.64,638.16,0.255,72,Loyal Repeat
+MP-18175,Mike Pelletier,Home Office,2014-03-28,2017-12-14,9,5087.92,226.45,0.1553,16,VIP Champion
+MR-17545,Mathew Reese,Home Office,2014-09-03,2017-08-27,4,639.18,162.94,0.2,125,Standard Repeat
+MS-17365,Maribeth Schnelling,Consumer,2014-09-09,2017-04-01,10,7443.69,844.94,0.1604,273,VIP Champion
+MS-17530,MaryBeth Skach,Consumer,2014-11-04,2016-10-22,4,475.66,84.03,0.1571,434,Standard Repeat
+MS-17710,Maurice Satty,Consumer,2014-03-24,2016-11-12,6,1613.4,247.43,0.22,413,Loyal Repeat
+MS-17770,Maxwell Schwartz,Consumer,2014-07-04,2017-08-31,9,3144.68,280.86,0.1,121,Loyal Repeat
+MS-17830,Melanie Seite,Consumer,2014-01-09,2016-10-04,4,370.35,19.43,0.18,452,Standard Repeat
+MS-17980,Michael Stewart,Corporate,2014-06-30,2017-12-04,6,855.12,55.23,0.1727,26,Loyal Repeat
+MT-17815,Meg Tillman,Consumer,2015-11-06,2017-11-11,6,2890.14,509.01,0.13,49,Loyal Repeat
+MT-18070,Michelle Tran,Home Office,2014-09-25,2017-06-10,4,1319.45,-23.68,0.2427,203,At-Risk / Unprofitable
+MV-17485,Mark Van Huff,Consumer,2014-01-20,2017-12-03,9,1560.05,189.03,0.24,27,Loyal Repeat
+MV-18190,Mike Vittorini,Consumer,2014-01-30,2017-12-11,7,1734.57,273.86,0.0864,19,Loyal Repeat
+MW-18220,Mitch Webber,Consumer,2014-08-25,2017-12-13,7,5341.9,1238.42,0.0786,17,VIP Champion
+MW-18235,Mitch Willingham,Corporate,2014-05-21,2017-11-16,2,5253.88,1665.52,0.0667,44,Standard Repeat
+MY-17380,Maribeth Yedwab,Corporate,2015-10-26,2017-12-01,7,2254.28,319.12,0.3077,29,Loyal Repeat
+MY-18295,Muhammed Yedwab,Corporate,2014-04-28,2017-10-20,11,4152.7,-371.71,0.2438,71,At-Risk / Unprofitable
+MZ-17335,Maria Zettner,Home Office,2015-11-08,2017-11-30,4,593.61,85.02,0.0667,30,Standard Repeat
+MZ-17515,Mary Zewe,Corporate,2014-04-04,2017-03-23,6,2564.91,787.75,0.28,282,Loyal Repeat
+NB-18580,Nicole Brennan,Corporate,2014-09-26,2014-10-22,2,273.87,24.79,0.1,1165,Standard Repeat
+NB-18655,Nona Balk,Corporate,2014-12-05,2017-12-11,9,1972.6,117.64,0.1735,19,Loyal Repeat
+NC-18340,Nat Carroll,Consumer,2014-03-30,2017-05-20,5,2461.4,580.31,0.0412,224,Loyal Repeat
+NC-18415,Nathan Cano,Consumer,2014-05-03,2017-11-19,6,2218.99,-2204.81,0.2643,41,At-Risk / Unprofitable
+NC-18535,Nick Crebassa,Corporate,2014-07-23,2017-12-24,7,8241.74,1314.76,0.1367,6,VIP Champion
+NC-18625,Noah Childs,Corporate,2014-10-29,2017-06-09,5,1821.74,-359.02,0.2444,204,At-Risk / Unprofitable
+ND-18370,Natalie DeCherney,Consumer,2014-01-13,2017-12-03,9,4326.14,353.65,0.2111,27,Loyal Repeat
+ND-18460,Neil Ducich,Corporate,2014-02-06,2017-06-30,6,2893.45,443.34,0.0875,183,Loyal Repeat
+NF-18385,Natalie Fritzler,Consumer,2014-02-11,2017-10-12,7,8322.83,-1695.97,0.25,79,At-Risk / Unprofitable
+NF-18475,Neil Französisch,Home Office,2014-03-14,2016-07-23,4,377.16,85.93,0.25,525,Standard Repeat
+NF-18595,Nicole Fjeld,Home Office,2014-04-19,2017-09-07,7,2031.47,388.21,0.1167,114,Loyal Repeat
+NG-18355,Nat Gilpin,Corporate,2014-11-24,2017-11-12,5,1869.58,313.63,0.0875,48,Loyal Repeat
+NG-18430,Nathan Gelder,Consumer,2014-11-24,2017-11-12,5,1395.94,217.09,0.1111,48,Loyal Repeat
+NH-18610,Nicole Hansen,Corporate,2014-03-02,2017-06-24,7,2673.29,760.17,0.0545,189,Loyal Repeat
+NK-18490,Neil Knudson,Home Office,2015-05-28,2017-10-21,7,572.05,121.22,0.1273,70,Loyal Repeat
+NL-18310,Nancy Lomonaco,Home Office,2014-10-31,2017-11-02,4,1418.09,343.64,0.06,58,Standard Repeat
+NM-18445,Nathan Mautz,Home Office,2014-02-08,2017-07-23,7,6459.34,2751.68,0.0429,160,VIP Champion
+NM-18520,Neoma Murray,Consumer,2015-09-08,2017-04-30,10,2161.98,788.95,0.26,244,Loyal Repeat
+NP-18325,Naresj Patel,Consumer,2014-05-13,2017-12-05,6,5529.62,1208.89,0.0571,25,VIP Champion
+NP-18670,Nora Paige,Consumer,2015-02-27,2017-11-02,5,3908.4,514.6,0.02,58,Loyal Repeat
+NP-18685,Nora Pelletier,Home Office,2014-03-07,2016-11-19,6,1228.7,514.5,0.1857,406,Loyal Repeat
+NP-18700,Nora Preis,Consumer,2014-09-05,2017-08-14,7,7903.18,631.23,0.1962,138,VIP Champion
+NR-18550,Nick Radford,Consumer,2014-06-07,2017-06-03,5,2367.28,-25.15,0.2231,210,At-Risk / Unprofitable
+NS-18505,Neola Schneider,Consumer,2016-11-24,2017-12-24,4,2575.86,-12.3,0.2067,6,At-Risk / Unprofitable
+NS-18640,Noel Staavos,Corporate,2014-06-25,2017-07-09,13,2964.82,-234.77,0.2154,174,At-Risk / Unprofitable
+NW-18400,Natalie Webber,Consumer,2014-06-21,2017-07-11,7,7234.01,1023.12,0.2136,172,VIP Champion
+NZ-18565,Nick Zandusky,Home Office,2014-08-02,2017-10-06,9,2488.31,402.42,0.175,85,Loyal Repeat
+ON-18715,Odella Nelson,Corporate,2014-09-13,2016-11-15,9,1567.52,-5.89,0.16,410,At-Risk / Unprofitable
+OT-18730,Olvera Toch,Consumer,2015-04-20,2017-10-26,5,3818.62,-925.12,0.16,65,At-Risk / Unprofitable
+PA-19060,Pete Armstrong,Home Office,2014-05-17,2017-09-18,6,729.41,225.86,0.1857,103,Loyal Repeat
+PB-18805,Patrick Bzostek,Home Office,2015-11-20,2017-12-05,3,740.36,229.23,0.12,25,Standard Repeat
+PB-19105,Peter Bühler,Consumer,2014-11-15,2017-11-03,4,688.32,218.16,0.12,57,Standard Repeat
+PB-19150,Philip Brown,Consumer,2014-07-14,2017-09-24,8,1456.95,280.66,0.1273,97,Loyal Repeat
+PB-19210,Phillip Breyer,Corporate,2014-11-23,2016-02-11,2,132.74,21.9,0.1,688,Standard Repeat
+PC-18745,Pamela Coakley,Corporate,2014-12-31,2017-12-28,4,1832.06,272.69,0.22,2,Standard Repeat
+PC-19000,Pauline Chand,Home Office,2014-04-08,2015-08-01,2,1061.49,-184.34,0.1333,882,At-Risk / Unprofitable
+PF-19120,Peter Fuller,Consumer,2014-05-05,2015-09-17,4,9062.86,-614.29,0.1211,835,At-Risk / Unprofitable
+PF-19165,Philip Fox,Consumer,2014-09-20,2017-06-17,6,2770.0,196.87,0.05,196,Loyal Repeat
+PF-19225,Phillip Flathmann,Consumer,2016-06-26,2017-09-07,5,2206.13,591.31,0.06,114,Loyal Repeat
+PG-18820,Patrick Gardner,Consumer,2014-05-09,2017-11-24,13,3086.91,137.46,0.1692,36,Loyal Repeat
+PG-18895,Paul Gonzalez,Consumer,2014-05-11,2017-11-03,9,1987.16,334.52,0.0941,57,Loyal Repeat
+PH-18790,Patricia Hirasaki,Home Office,2017-10-21,2017-10-21,1,729.65,47.89,0.2,70,One-Time Buyer
+PJ-18835,Patrick Jones,Corporate,2014-05-28,2017-11-21,8,1220.09,442.14,0.0769,39,Loyal Repeat
+PJ-19015,Pauline Johnson,Consumer,2014-04-07,2017-08-18,7,1824.23,683.0,0.08,134,Loyal Repeat
+PK-18910,Paul Knutson,Home Office,2014-04-04,2016-09-03,2,1441.15,-798.71,0.3667,483,At-Risk / Unprofitable
+PK-19075,Pete Kriz,Consumer,2014-11-11,2017-12-21,12,8646.93,2038.27,0.076,9,VIP Champion
+PL-18925,Paul Lucas,Home Office,2014-11-01,2017-12-15,5,239.48,-0.75,0.25,15,At-Risk / Unprofitable
+PM-18940,Paul MacIntyre,Consumer,2014-05-04,2016-12-09,3,1405.4,157.88,0.15,386,Standard Repeat
+PM-19135,Peter McVee,Home Office,2015-12-19,2017-11-09,4,4115.66,526.75,0.1286,51,Standard Repeat
+PN-18775,Parhena Norris,Home Office,2015-08-07,2017-11-30,8,1467.15,192.04,0.1231,30,Loyal Repeat
+PO-18850,Patrick O'Brill,Consumer,2014-11-02,2017-12-26,11,7473.83,38.48,0.21,4,VIP Champion
+PO-18865,Patrick O'Donnell,Consumer,2014-03-23,2017-12-30,7,2493.21,437.85,0.0462,0,Loyal Repeat
+PO-19180,Philisse Overcash,Home Office,2015-08-11,2017-07-23,9,4893.04,1155.43,0.1056,160,Loyal Repeat
+PO-19195,Phillina Ober,Home Office,2014-01-04,2017-10-05,5,1056.86,-49.7,0.19,86,At-Risk / Unprofitable
+PP-18955,Paul Prost,Home Office,2014-08-26,2017-09-24,10,7252.61,1495.09,0.1088,97,VIP Champion
+PR-18880,Patrick Ryan,Consumer,2014-09-05,2017-11-24,5,1840.18,247.62,0.1167,36,Loyal Repeat
+PS-18760,Pamela Stobb,Consumer,2014-06-15,2017-09-14,6,2181.48,-134.44,0.2238,107,At-Risk / Unprofitable
+PS-18970,Paul Stevenson,Home Office,2014-04-15,2017-10-22,8,1278.64,198.51,0.0538,69,Loyal Repeat
+PS-19045,Penelope Sewall,Home Office,2014-12-20,2017-05-08,7,6843.63,1742.73,0.0846,236,VIP Champion
+PT-19090,Pete Takahito,Consumer,2014-09-12,2017-10-20,4,160.57,-20.05,0.3714,71,At-Risk / Unprofitable
+PV-18985,Paul Van Hugh,Home Office,2014-07-12,2017-10-02,5,2876.05,434.53,0.0846,89,Loyal Repeat
+PW-19030,Pauline Webber,Corporate,2014-05-16,2017-11-14,10,3454.92,803.82,0.0385,46,Loyal Repeat
+PW-19240,Pierre Wener,Consumer,2014-11-18,2016-09-22,7,3922.41,1290.35,0.1708,464,Loyal Repeat
+QJ-19255,Quincy Jones,Corporate,2014-03-17,2017-12-05,9,6108.34,1203.68,0.1231,25,VIP Champion
+RA-19285,Ralph Arnett,Consumer,2014-12-13,2017-12-25,9,2617.91,546.09,0.1647,5,Loyal Repeat
+RA-19885,Ruben Ausman,Corporate,2014-04-08,2017-11-17,7,3832.31,1292.87,0.04,43,Loyal Repeat
+RA-19915,Russell Applegate,Consumer,2014-06-30,2017-12-18,9,4793.54,304.87,0.2795,12,Loyal Repeat
+RA-19945,Ryan Akin,Consumer,2014-08-29,2017-10-30,5,1686.92,-445.69,0.3167,61,At-Risk / Unprofitable
+RB-19330,Randy Bradley,Consumer,2014-11-17,2017-10-23,2,1008.2,-164.41,0.3167,68,At-Risk / Unprofitable
+RB-19360,Raymond Buch,Consumer,2016-04-01,2017-09-25,6,15117.34,6976.1,0.0944,96,VIP Champion
+RB-19435,Richard Bierner,Consumer,2014-03-11,2017-12-11,8,2663.09,477.24,0.1625,19,Loyal Repeat
+RB-19465,Rick Bensley,Home Office,2014-03-14,2017-12-21,12,4715.47,640.55,0.1348,9,Loyal Repeat
+RB-19570,Rob Beeghly,Consumer,2016-04-28,2017-12-05,5,528.55,76.89,0.1667,25,Loyal Repeat
+RB-19645,Robert Barroso,Corporate,2014-08-23,2016-03-22,5,221.08,72.68,0.1429,648,Loyal Repeat
+RB-19705,Roger Barcio,Home Office,2015-08-22,2017-11-06,4,2067.45,243.08,0.1571,54,Standard Repeat
+RB-19795,Ross Baird,Home Office,2014-06-03,2017-11-28,8,5633.32,-461.73,0.25,32,At-Risk / Unprofitable
+RC-19825,Roy Collins,Consumer,2014-12-05,2016-12-26,6,966.41,63.99,0.11,369,Loyal Repeat
+RC-19960,Ryan Crowe,Consumer,2014-08-25,2017-09-11,6,885.75,10.56,0.1727,110,Loyal Repeat
+RD-19480,Rick Duston,Consumer,2014-06-08,2017-10-19,8,4272.93,480.59,0.1067,72,Loyal Repeat
+RD-19585,Rob Dowd,Consumer,2014-04-02,2017-07-03,10,2912.89,734.52,0.0316,180,Loyal Repeat
+RD-19660,Robert Dilbeck,Home Office,2015-04-12,2017-09-07,5,2786.63,835.77,0.08,114,Loyal Repeat
+RD-19720,Roger Demir,Consumer,2014-07-20,2017-12-09,10,1419.74,207.33,0.1575,21,Loyal Repeat
+RD-19810,Ross DeVincentis,Home Office,2014-10-27,2017-12-16,8,1137.62,318.46,0.1875,14,Loyal Repeat
+RD-19900,Ruben Dartt,Consumer,2014-04-05,2017-09-07,9,3133.92,455.53,0.0571,114,Loyal Repeat
+RD-19930,Russell D'Ascenzo,Consumer,2014-10-03,2017-11-18,4,970.94,35.06,0.31,42,Standard Repeat
+RE-19405,Ricardo Emerson,Consumer,2014-12-29,2014-12-29,1,48.36,6.04,0.2,1097,One-Time Buyer
+RE-19450,Richard Eichhorn,Consumer,2014-06-03,2017-03-03,5,876.7,209.23,0.1333,302,Loyal Repeat
+RF-19345,Randy Ferguson,Corporate,2014-05-20,2016-12-05,8,3309.15,633.71,0.1375,390,Loyal Repeat
+RF-19735,Roland Fjeld,Consumer,2014-08-06,2017-10-02,7,2341.3,711.62,0.0143,89,Loyal Repeat
+RF-19840,Roy Französisch,Consumer,2014-11-12,2017-12-24,8,945.22,280.03,0.0818,6,Loyal Repeat
+RH-19495,Rick Hansen,Consumer,2014-08-23,2017-11-28,5,3621.38,563.79,0.1,32,Loyal Repeat
+RH-19510,Rick Huthwaite,Home Office,2014-11-16,2016-09-19,6,6979.18,1289.45,0.0333,467,VIP Champion
+RH-19555,Ritsa Hightower,Consumer,2015-12-04,2016-07-29,2,740.38,0.31,0.5333,519,Standard Repeat
+RH-19600,Rob Haberlin,Consumer,2015-07-02,2016-07-14,3,2085.74,172.63,0.1091,534,Standard Repeat
+RK-19300,Ralph Kennedy,Consumer,2015-07-20,2017-09-02,3,1460.19,269.69,0.075,119,Standard Repeat
+RL-19615,Rob Lucas,Consumer,2014-12-05,2017-08-31,8,6234.91,488.15,0.2188,121,VIP Champion
+RM-19375,Raymond Messe,Consumer,2014-05-11,2017-01-19,6,1453.47,392.15,0.0444,345,Loyal Repeat
+RM-19675,Robert Marley,Home Office,2014-11-14,2017-12-24,5,5979.1,1902.54,0.0455,6,Loyal Repeat
+RM-19750,Roland Murray,Consumer,2017-03-06,2017-03-06,1,98.35,28.69,0.0,299,One-Time Buyer
+RO-19780,Rose O'Brian,Consumer,2015-05-12,2017-11-25,7,3815.48,-1262.57,0.2917,35,At-Risk / Unprofitable
+RP-19270,Rachel Payne,Corporate,2014-10-19,2016-08-21,4,954.65,59.54,0.1933,496,Standard Repeat
+RP-19390,Resi Pölking,Consumer,2014-05-24,2017-11-27,12,5153.08,465.25,0.148,33,VIP Champion
+RP-19855,Roy Phan,Corporate,2014-04-05,2017-12-02,8,2170.72,594.59,0.1333,28,Loyal Repeat
+RR-19315,Ralph Ritter,Consumer,2016-11-14,2017-12-11,2,615.93,-73.83,0.275,19,At-Risk / Unprofitable
+RR-19525,Rick Reed,Corporate,2014-09-09,2017-07-13,6,3302.26,721.68,0.06,170,Loyal Repeat
+RS-19420,Ricardo Sperren,Corporate,2014-08-05,2017-10-15,5,3221.29,633.45,0.0,76,Loyal Repeat
+RS-19765,Roland Schwarz,Corporate,2014-04-07,2017-11-24,8,4159.77,1206.39,0.1143,36,Loyal Repeat
+RS-19870,Roy Skaria,Home Office,2016-06-07,2017-12-11,2,22.33,9.58,0.0667,19,Standard Repeat
+RW-19540,Rick Wilson,Corporate,2015-02-03,2017-09-01,7,7397.4,1586.63,0.1348,120,VIP Champion
+RW-19630,Rob Williams,Corporate,2014-06-28,2017-10-02,9,3279.75,698.83,0.1375,89,Loyal Repeat
+RW-19690,Robert Waldorf,Consumer,2016-05-30,2017-10-12,5,3495.65,707.55,0.0733,79,Loyal Repeat
+SA-20830,Sue Ann Reed,Consumer,2014-02-22,2017-10-28,10,4767.34,610.15,0.1929,63,Loyal Repeat
+SB-20170,Sarah Bern,Consumer,2014-06-06,2017-06-12,3,1348.02,157.67,0.1857,201,Standard Repeat
+SB-20185,Sarah Brown,Consumer,2014-09-20,2017-06-25,6,6411.0,885.46,0.1417,188,VIP Champion
+SB-20290,Sean Braxton,Corporate,2014-05-09,2017-11-13,7,8057.89,-2082.75,0.2412,47,At-Risk / Unprofitable
+SC-20020,Sam Craven,Consumer,2014-03-03,2015-11-10,5,3362.96,-317.05,0.2188,781,At-Risk / Unprofitable
+SC-20050,Sample Company A,Home Office,2014-03-18,2017-11-20,9,4624.57,1011.74,0.1867,40,Loyal Repeat
+SC-20095,Sanjit Chand,Consumer,2014-02-12,2017-01-15,9,14142.33,5757.41,0.0636,349,VIP Champion
+SC-20230,Scot Coram,Corporate,2016-06-06,2017-08-03,4,4371.96,440.14,0.1091,149,Standard Repeat
+SC-20260,Scott Cohen,Corporate,2014-04-06,2017-06-26,8,3729.79,671.0,0.1972,187,Loyal Repeat
+SC-20305,Sean Christensen,Consumer,2014-12-16,2017-12-01,7,3979.07,229.16,0.2167,29,Loyal Repeat
+SC-20380,Shahid Collister,Consumer,2014-03-01,2017-11-30,9,5992.54,236.66,0.19,30,VIP Champion
+SC-20440,Shaun Chance,Corporate,2015-08-17,2017-11-24,7,1875.0,379.56,0.28,36,Loyal Repeat
+SC-20575,Sonia Cooley,Consumer,2014-06-16,2017-09-29,5,902.73,100.23,0.3429,92,Loyal Repeat
+SC-20680,Steve Carroll,Home Office,2014-11-21,2017-08-26,6,1254.64,370.16,0.0,126,Loyal Repeat
+SC-20695,Steve Chapman,Corporate,2014-12-16,2017-10-02,10,2576.41,611.83,0.1571,89,Loyal Repeat
+SC-20725,Steven Cartwright,Consumer,2014-06-03,2017-06-26,11,5226.21,1276.65,0.15,187,VIP Champion
+SC-20770,Stewart Carmichael,Corporate,2015-06-20,2017-11-19,7,4492.66,-671.19,0.3048,41,At-Risk / Unprofitable
+SC-20800,Stuart Calhoun,Consumer,2015-12-11,2017-11-30,4,279.26,51.83,0.12,30,Standard Repeat
+SC-20845,Sung Chung,Consumer,2016-11-11,2017-08-21,2,280.63,31.18,0.2,131,Standard Repeat
+SD-20485,Shirley Daniels,Home Office,2014-01-26,2017-06-13,9,6121.11,1985.17,0.1048,200,VIP Champion
+SE-20110,Sanjit Engle,Consumer,2014-04-11,2017-12-21,11,12209.44,2650.68,0.1105,9,VIP Champion
+SF-20065,Sandra Flanagan,Consumer,2014-09-10,2017-11-01,7,763.55,228.16,0.1,59,Loyal Repeat
+SF-20200,Sarah Foster,Consumer,2014-12-23,2017-11-01,9,3422.79,286.9,0.1267,59,Loyal Repeat
+SF-20965,Sylvia Foulston,Corporate,2014-10-21,2017-11-12,9,3336.54,539.94,0.2706,48,Loyal Repeat
+SG-20080,Sandra Glassco,Consumer,2015-10-31,2017-12-22,3,3406.58,570.44,0.0682,8,Standard Repeat
+SG-20470,Sheri Gordon,Consumer,2014-07-26,2017-06-30,8,1884.8,-119.01,0.15,183,At-Risk / Unprofitable
+SG-20605,Speros Goranitis,Consumer,2014-01-23,2017-09-13,6,3124.83,463.27,0.0923,108,Loyal Repeat
+SG-20890,Susan Gilcrest,Corporate,2014-03-30,2017-05-18,3,47.95,-3.71,0.4,226,At-Risk / Unprofitable
+SH-19975,Sally Hughsby,Corporate,2014-12-10,2017-12-01,13,3406.84,558.47,0.1362,29,Loyal Repeat
+SH-20395,Shahid Hopkins,Consumer,2014-11-02,2017-12-07,10,2180.72,-144.52,0.2333,23,At-Risk / Unprofitable
+SH-20635,Stefanie Holloman,Corporate,2014-12-16,2015-11-26,2,2096.39,260.63,0.2,765,Standard Repeat
+SJ-20125,Sanjit Jacobs,Home Office,2015-09-22,2017-09-26,12,3949.66,144.12,0.2333,95,Loyal Repeat
+SJ-20215,Sarah Jordon,Consumer,2015-02-09,2017-12-01,6,1341.04,-23.51,0.37,29,At-Risk / Unprofitable
+SJ-20500,Shirley Jackson,Consumer,2014-08-31,2017-04-21,5,1318.78,68.1,0.1429,253,Loyal Repeat
+SK-19990,Sally Knutson,Consumer,2016-11-28,2017-12-22,3,883.41,168.79,0.22,8,Standard Repeat
+SL-20155,Sara Luxemburg,Home Office,2014-09-21,2017-10-21,7,3053.01,527.97,0.1778,70,Loyal Repeat
+SM-20005,Sally Matthias,Consumer,2014-11-23,2016-11-04,4,244.49,-26.59,0.2667,421,At-Risk / Unprofitable
+SM-20320,Sean Miller,Home Office,2014-03-18,2017-10-12,5,25043.05,-1980.74,0.2467,79,At-Risk / Unprofitable
+SM-20905,Susan MacKendrick,Consumer,2016-05-03,2016-05-03,1,1043.04,-237.29,0.2833,606,At-Risk / Unprofitable
+SM-20950,Suzanne McNair,Corporate,2014-09-29,2017-12-05,12,5563.39,581.57,0.1273,25,VIP Champion
+SN-20560,Skye Norling,Home Office,2015-06-18,2017-09-10,6,1860.42,-716.86,0.1733,111,At-Risk / Unprofitable
+SN-20710,Steve Nguyen,Home Office,2014-05-06,2017-10-12,7,3127.96,481.75,0.1168,79,Loyal Repeat
+SO-20335,Sean O'Donnell,Consumer,2015-10-11,2017-12-01,6,2602.58,-81.09,0.1367,29,At-Risk / Unprofitable
+SP-20545,Sibella Parks,Corporate,2014-10-13,2017-02-06,6,1306.09,-118.78,0.26,327,At-Risk / Unprofitable
+SP-20620,Stefania Perrino,Corporate,2014-09-08,2017-11-13,9,5440.32,-270.43,0.25,47,At-Risk / Unprofitable
+SP-20650,Stephanie Phelps,Corporate,2014-04-16,2016-12-09,9,1872.44,268.48,0.1533,386,Loyal Repeat
+SP-20860,Sung Pak,Corporate,2014-12-15,2017-10-12,10,4282.94,566.72,0.2083,79,Loyal Repeat
+SP-20920,Susan Pistek,Consumer,2014-11-22,2017-10-21,6,3990.69,14.69,0.2714,70,Loyal Repeat
+SR-20425,Sharelle Roach,Home Office,2014-06-14,2017-12-22,5,3233.48,-3333.91,0.3667,8,At-Risk / Unprofitable
+SR-20740,Steven Roelle,Home Office,2014-02-20,2017-06-17,8,4345.89,1990.42,0.0333,196,Loyal Repeat
+SS-20140,Saphhira Shifley,Corporate,2014-11-23,2017-12-15,8,1324.03,332.35,0.1143,15,Loyal Repeat
+SS-20410,Shahid Shariari,Consumer,2014-05-30,2017-09-11,6,3056.81,-1010.97,0.2583,110,At-Risk / Unprofitable
+SS-20515,Shirley Schmidt,Home Office,2014-07-14,2016-08-26,3,613.4,199.93,0.0,491,Standard Repeat
+SS-20590,Sonia Sunley,Consumer,2014-08-05,2016-10-24,6,418.49,135.54,0.0,432,Loyal Repeat
+SS-20875,Sung Shariari,Consumer,2014-12-14,2017-09-01,5,964.64,-75.59,0.24,120,At-Risk / Unprofitable
+ST-20530,Shui Tom,Consumer,2014-02-14,2017-08-27,7,433.34,84.44,0.2,125,Loyal Repeat
+SU-20665,Stephanie Ulpright,Home Office,2015-12-05,2017-12-10,7,2595.36,763.47,0.1333,20,Loyal Repeat
+SV-20365,Seth Vernon,Consumer,2014-01-11,2017-09-20,10,11470.95,1199.42,0.1563,101,VIP Champion
+SV-20785,Stewart Visinsky,Consumer,2014-04-12,2017-02-13,9,4105.31,485.03,0.184,320,Loyal Repeat
+SV-20815,Stuart Van,Corporate,2015-05-04,2017-10-15,4,1271.09,199.65,0.2,76,Standard Repeat
+SV-20935,Susan Vittorini,Consumer,2016-03-19,2017-12-28,8,1903.49,106.89,0.2308,2,Loyal Repeat
+SW-20245,Scot Wooten,Consumer,2014-07-20,2017-10-10,7,1085.08,-19.61,0.26,81,At-Risk / Unprofitable
+SW-20275,Scott Williamson,Consumer,2014-03-10,2017-11-30,6,1966.65,332.87,0.0286,30,Loyal Repeat
+SW-20350,Sean Wendt,Home Office,2016-04-09,2017-07-21,3,1019.04,95.84,0.2167,162,Standard Repeat
+SW-20455,Shaun Weien,Consumer,2015-06-22,2017-07-21,7,2921.54,793.65,0.1111,162,Loyal Repeat
+SW-20755,Steven Ward,Corporate,2014-11-02,2016-07-14,2,758.7,68.24,0.1,534,Standard Repeat
+SZ-20035,Sam Zeldin,Home Office,2014-09-07,2017-11-25,11,3625.33,366.43,0.22,35,Loyal Repeat
+TA-21385,Tom Ashbrook,Home Office,2014-09-12,2017-10-22,4,14595.62,4703.79,0.08,69,Standard Repeat
+TB-21055,Ted Butterfield,Consumer,2016-06-17,2017-09-02,5,1467.88,390.21,0.0556,119,Loyal Repeat
+TB-21175,Thomas Boland,Corporate,2014-12-08,2017-11-02,4,3589.3,829.16,0.0909,58,Standard Repeat
+TB-21190,Thomas Brumley,Home Office,2014-12-27,2017-11-11,4,816.17,179.0,0.025,49,Standard Repeat
+TB-21250,Tim Brockman,Consumer,2014-12-08,2017-01-15,7,1602.38,260.62,0.2474,349,Loyal Repeat
+TB-21280,Toby Braunhardt,Consumer,2014-06-21,2016-05-26,6,2198.45,490.96,0.1,583,Loyal Repeat
+TB-21355,Todd Boyes,Corporate,2016-01-25,2017-08-06,5,834.33,268.97,0.0615,146,Loyal Repeat
+TB-21400,Tom Boeckenhauer,Consumer,2014-01-21,2017-06-11,7,9133.99,2798.37,0.0706,202,VIP Champion
+TB-21520,Tracy Blumstein,Consumer,2014-10-17,2017-09-14,9,4737.49,-1603.05,0.265,107,At-Risk / Unprofitable
+TB-21595,Troy Blackwell,Consumer,2014-02-18,2017-03-20,5,1387.56,-136.41,0.2714,285,At-Risk / Unprofitable
+TB-21625,Trudy Brown,Consumer,2014-08-06,2017-11-30,9,2797.67,379.88,0.14,30,Loyal Repeat
+TC-20980,Tamara Chand,Corporate,2014-11-07,2016-11-26,5,19052.22,8981.32,0.1167,399,Loyal Repeat
+TC-21145,Theresa Coyne,Corporate,2017-09-15,2017-09-15,1,1038.26,265.53,0.0,106,One-Time Buyer
+TC-21295,Toby Carlisle,Consumer,2014-10-14,2017-12-03,8,4266.81,606.37,0.1313,27,Loyal Repeat
+TC-21475,Tony Chapman,Home Office,2014-11-22,2017-07-30,9,1244.98,119.1,0.2636,153,Loyal Repeat
+TC-21535,Tracy Collins,Home Office,2014-11-03,2017-12-26,7,742.56,217.93,0.11,4,Loyal Repeat
+TD-20995,Tamara Dahlen,Consumer,2014-05-19,2017-11-23,9,1434.55,88.19,0.2438,37,Loyal Repeat
+TG-21310,Toby Gnade,Consumer,2015-03-09,2017-01-27,5,3058.37,682.17,0.2111,337,Loyal Repeat
+TG-21640,Trudy Glocke,Consumer,2014-03-31,2017-09-07,4,2074.66,365.72,0.13,114,Standard Repeat
+TH-21100,Thea Hendricks,Consumer,2014-09-27,2017-01-20,5,2422.82,-135.21,0.1714,344,At-Risk / Unprofitable
+TH-21115,Thea Hudgings,Corporate,2014-09-23,2017-11-02,4,2942.77,-252.55,0.2333,58,At-Risk / Unprofitable
+TH-21235,Tiffany House,Corporate,2014-11-04,2017-09-04,8,1022.2,92.73,0.2077,117,Loyal Repeat
+TH-21550,Tracy Hopkins,Home Office,2014-04-05,2017-10-19,7,4234.1,-571.97,0.0692,72,At-Risk / Unprofitable
+TM-21010,Tamara Manning,Consumer,2014-02-21,2017-09-18,8,2955.23,573.3,0.0526,103,Loyal Repeat
+TM-21490,Tony Molinari,Consumer,2017-03-30,2017-08-22,3,1094.68,292.52,0.05,130,Standard Repeat
+TN-21040,Tanja Norvell,Home Office,2014-10-10,2017-10-01,7,3130.22,-692.05,0.2,90,At-Risk / Unprofitable
+TP-21130,Theone Pippenger,Consumer,2015-04-14,2017-12-22,9,4454.06,1129.13,0.0875,8,Loyal Repeat
+TP-21415,Tom Prescott,Consumer,2015-11-28,2017-09-17,5,5329.0,-1087.39,0.462,104,At-Risk / Unprofitable
+TP-21565,Tracy Poddar,Corporate,2015-03-01,2017-01-14,4,1936.64,139.23,0.24,350,Standard Repeat
+TR-21325,Toby Ritter,Consumer,2014-12-01,2017-06-20,5,675.94,220.36,0.0286,193,Loyal Repeat
+TS-21085,Thais Sissman,Consumer,2015-07-19,2017-01-07,2,4.83,-3.32,0.7,357,At-Risk / Unprofitable
+TS-21160,Theresa Swint,Corporate,2014-04-23,2016-08-13,6,2163.62,260.87,0.2235,504,Loyal Repeat
+TS-21205,Thomas Seio,Corporate,2014-03-21,2017-06-15,7,5371.09,862.89,0.1579,198,VIP Champion
+TS-21340,Toby Swindell,Consumer,2014-01-19,2017-05-18,5,974.78,-184.98,0.2833,226,At-Risk / Unprofitable
+TS-21370,Todd Sumrall,Corporate,2014-10-28,2017-11-24,6,11891.75,2371.71,0.1167,36,VIP Champion
+TS-21430,Tom Stivers,Corporate,2014-07-30,2017-07-11,5,2054.14,48.7,0.1571,172,Loyal Repeat
+TS-21505,Tony Sayre,Consumer,2014-12-20,2017-12-19,6,2243.27,11.38,0.1929,11,Loyal Repeat
+TS-21610,Troy Staebel,Consumer,2014-08-16,2017-11-05,7,2820.42,-294.7,0.3727,55,At-Risk / Unprofitable
+TS-21655,Trudy Schmidt,Consumer,2015-02-06,2017-05-06,5,3368.09,220.92,0.1929,238,Loyal Repeat
+TT-21070,Ted Trevino,Consumer,2014-05-18,2017-11-29,7,4915.6,751.96,0.1143,31,Loyal Repeat
+TT-21220,Thomas Thornton,Consumer,2014-09-23,2017-06-30,8,1427.04,278.74,0.2133,183,Loyal Repeat
+TT-21265,Tim Taslimi,Corporate,2015-08-15,2016-11-19,3,439.5,93.92,0.0,406,Standard Repeat
+TT-21460,Tonja Turnell,Home Office,2015-12-08,2017-12-18,7,5364.81,1124.5,0.1286,12,VIP Champion
+TW-21025,Tamara Willingham,Home Office,2014-12-22,2017-10-27,7,5278.83,737.39,0.1,64,VIP Champion
+TZ-21580,Tracy Zic,Consumer,2014-11-11,2017-11-25,4,1707.29,224.89,0.0889,35,Standard Repeat
+VB-21745,Victoria Brennan,Corporate,2015-07-17,2017-11-06,6,2005.6,371.24,0.17,54,Loyal Repeat
+VD-21670,Valerie Dominguez,Consumer,2014-08-04,2016-05-28,6,6442.25,1617.79,0.075,581,VIP Champion
+VF-21715,Vicky Freymann,Home Office,2014-03-01,2017-12-17,5,847.94,-96.28,0.0636,13,At-Risk / Unprofitable
+VG-21790,Vivek Gonzalez,Consumer,2014-08-08,2017-07-29,6,846.01,143.63,0.075,154,Loyal Repeat
+VG-21805,Vivek Grady,Corporate,2014-09-22,2017-03-19,5,427.37,-52.33,0.1,286,At-Risk / Unprofitable
+VM-21685,Valerie Mitchum,Home Office,2014-04-07,2017-11-06,7,2454.87,513.53,0.1,54,Loyal Repeat
+VM-21835,Vivian Mathis,Consumer,2014-03-22,2017-09-04,5,380.69,116.64,0.1125,117,Loyal Repeat
+VP-21730,Victor Preis,Home Office,2015-07-05,2017-11-30,3,993.9,205.39,0.04,30,Standard Repeat
+VP-21760,Victoria Pisteka,Corporate,2014-09-06,2017-10-16,7,3360.53,-1018.78,0.1714,75,At-Risk / Unprofitable
+VS-21820,Vivek Sundaresam,Consumer,2014-01-07,2017-05-23,4,1055.98,-262.81,0.475,221,At-Risk / Unprofitable
+VT-21700,Valerie Takahito,Home Office,2014-06-06,2015-04-05,2,1736.6,-224.09,0.3333,1000,At-Risk / Unprofitable
+VW-21775,Victoria Wilson,Corporate,2014-05-11,2017-12-02,10,6134.04,-874.66,0.1611,28,At-Risk / Unprofitable
+WB-21850,William Brown,Consumer,2014-11-04,2017-12-10,11,6160.1,714.33,0.2054,20,VIP Champion
+XP-21865,Xylona Preis,Consumer,2014-01-20,2017-11-17,11,2374.66,621.23,0.0464,43,Loyal Repeat
+YC-21895,Yoseph Carroll,Corporate,2014-11-17,2017-12-26,5,5454.35,1305.63,0.075,4,Loyal Repeat
+YS-21880,Yana Sorensen,Corporate,2015-01-12,2017-12-21,8,6720.44,1778.29,0.05,9,VIP Champion
+ZC-21910,Zuschuss Carroll,Consumer,2014-10-13,2017-11-06,13,8025.71,-1032.15,0.2548,54,At-Risk / Unprofitable
+ZD-21925,Zuschuss Donatelli,Consumer,2014-08-27,2017-06-11,5,1493.94,249.13,0.1111,202,Loyal Repeat

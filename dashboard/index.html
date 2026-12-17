@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetailPulse – End-to-End Sales & Business Analytics Dashboard</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --navy: #1e3a8a;
+      --blue: #2563eb;
+      --sky: #0ea5e9;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --purple: #7c3aed;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: linear-gradient(135deg, #38bdf8, #10b981);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 16px; color: #0f172a;
+    }
+    .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand p { font-size: 12px; color: #cbd5e1; }
+
+    /* Slicers */
+    .slicers {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .slicer-group {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .slicer-group label {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; font-weight: 600;
+    }
+    .slicer-group select {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+    }
+    .slicer-group select option { color: #0f172a; background: #fff; }
+    .btn-reset {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-reset:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Page Nav Tabs (Power BI Pages) */
+    .nav-tabs {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .nav-tab:hover { color: var(--navy); background: #f8fafc; }
+    .nav-tab.active {
+      color: var(--navy);
+      border-bottom-color: var(--blue);
+      background: #eff6ff;
+    }
+
+    /* Main Container */
+    .container { max-width: 1440px; margin: 0 auto; padding: 18px 24px 40px; }
+
+    /* Filter Context Banner */
+    .context-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 14px; font-size: 12px; color: var(--text-muted);
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      background: #dbeafe; color: #1e40af; padding: 3px 9px; border-radius: 999px;
+      font-weight: 600; font-size: 11.5px; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .chip button {
+      border: none; background: transparent; color: #1e40af; font-weight: 700; cursor: pointer; font-size: 13px; line-height: 1;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      border-top: 3px solid var(--blue);
+    }
+    .kpi-card.good { border-top-color: var(--emerald); }
+    .kpi-card.warn { border-top-color: var(--amber); }
+    .kpi-card.bad { border-top-color: var(--red); }
+    .kpi-label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 24px; font-weight: 800; color: var(--text); margin: 4px 0 3px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 11.5px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .badge {
+      display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .badge-good { background: var(--emerald-bg); color: var(--emerald); }
+    .badge-warn { background: var(--amber-bg); color: var(--amber); }
+    .badge-bad { background: var(--red-bg); color: var(--red); }
+    .badge-info { background: #eff6ff; color: var(--blue); }
+
+    /* Grid Layouts */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .grid-60-40 { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .grid-40-60 { display: grid; grid-template-columns: 1fr 1.5fr; gap: 16px; margin-bottom: 16px; }
+    @media (max-width: 1024px) {
+      .grid-2, .grid-60-40, .grid-40-60 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .grid-2 .card, .grid-60-40 .card, .grid-40-60 .card { margin-bottom: 0; }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px;
+    }
+    .card-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .card-subtitle { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .hint { font-size: 11px; color: var(--blue); font-weight: 600; background: #eff6ff; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; max-height: 360px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th {
+      text-align: left; padding: 8px 10px; background: var(--surface-alt);
+      border-bottom: 2px solid var(--border); font-weight: 700; color: #334155;
+      position: sticky; top: 0; z-index: 2; white-space: nowrap;
+    }
+    th.sortable { cursor: pointer; }
+    th.sortable:hover { background: #e2e8f0; }
+    td { padding: 7px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    tr:hover td { background: #f8fafc; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .pos { color: var(--emerald); font-weight: 700; }
+    .neg { color: var(--red); font-weight: 700; }
+
+    /* Horizontal Bar List */
+    .bar-list { display: flex; flex-direction: column; gap: 9px; }
+    .bar-item { cursor: pointer; padding: 3px 4px; border-radius: 6px; transition: background 0.12s; }
+    .bar-item:hover { background: #f8fafc; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; gap: 8px; }
+    .bar-name { font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-val { font-variant-numeric: tabular-nums; color: #334155; font-weight: 600; white-space: nowrap; }
+    .bar-track { height: 9px; background: #f1f5f9; border-radius: 999px; overflow: hidden; position: relative; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+    /* SVG Charts */
+    .svg-box { width: 100%; overflow: visible; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; color: #475569; margin-top: 6px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+
+    /* State Tile Heatmap */
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 6px;
+    }
+    .state-tile {
+      border-radius: 7px; padding: 7px 8px; font-size: 11px; border: 1px solid rgba(15,23,42,0.08);
+      cursor: pointer; transition: transform 0.1s;
+    }
+    .state-tile:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(15,23,42,0.12); }
+    .state-tile .st-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .state-tile .st-val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 11.5px; }
+    .state-tile .st-sub { font-size: 10px; opacity: 0.85; }
+
+    /* What-if Slider */
+    .whatif-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .slider-wrap { display: flex; align-items: center; gap: 12px; min-width: 280px; }
+    .slider-wrap input[type="range"] { width: 180px; accent-color: var(--navy); cursor: pointer; }
+
+    /* Insights Callout */
+    .insight-strip {
+      background: #f8fafc; border-left: 4px solid var(--navy);
+      padding: 10px 14px; border-radius: 0 8px 8px 0; font-size: 12.5px; color: #334155;
+      margin-bottom: 16px;
+    }
+
+    /* Tooltip */
+    #tooltip {
+      position: fixed; pointer-events: none; z-index: 100;
+      background: rgba(15, 23, 42, 0.95); color: #fff;
+      padding: 8px 11px; border-radius: 7px; font-size: 11.5px; line-height: 1.45;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
+      display: none; max-width: 270px;
+    }
+
+    .footer-note {
+      margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--border);
+      font-size: 11.5px; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">RP</div>
+      <div>
+        <h1>RetailPulse &ndash; Sales &amp; Business Intelligence</h1>
+        <p>Cleaned Star Schema (9,993 lines &middot; 5,009 orders &middot; 793 customers &middot; 2014&ndash;2017)</p>
+      </div>
+    </div>
+    <div class="slicers">
+      <div class="slicer-group">
+        <label for="fYear">Year</label>
+        <select id="fYear"><option value="ALL">All Years</option></select>
+      </div>
+      <div class="slicer-group">
+        <label for="fRegion">Region</label>
+        <select id="fRegion"><option value="ALL">All Regions</option></select>
+      </div>
+      <div class="slicer-group">
+        <label for="fSegment">Segment</label>
+        <select id="fSegment"><option value="ALL">All Segments</option></select>
+      </div>
+      <div class="slicer-group">
+        <label for="fCategory">Category</label>
+        <select id="fCategory"><option value="ALL">All Categories</option></select>
+      </div>
+      <button class="btn-reset" id="btnReset">Reset Filters</button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-page="1">Page 1: Executive Sales</button>
+    <button class="nav-tab" data-page="2">Page 2: Sales Performance</button>
+    <button class="nav-tab" data-page="3">Page 3: Customer Analytics</button>
+    <button class="nav-tab" data-page="4">Page 4: Regional Performance</button>
+    <button class="nav-tab" data-page="5">Page 5: Profitability &amp; Discount</button>
+  </nav>
+
+  <main class="container">
+    <div class="context-bar">
+      <div class="chip-row" id="activeChips"></div>
+      <div id="rowCounter"></div>
+    </div>
+    <div id="pageContent"></div>
+    <footer class="footer-note">
+      <span>RetailPulse BI &bull; Star Schema ETL: 1 exact duplicate removed (Row ID 3407), 449 ZIP codes zero-padded, 32 Product ID collisions resolved via surrogate keys.</span>
+      <span>Click any chart bar or segment to cross-filter &bull; Hover charts for exact figures</span>
+    </footer>
+  </main>
+
+  <div id="tooltip"></div>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const D = window.RETAILPULSE_DATA;
+      if (!D) {
+        document.getElementById("pageContent").innerHTML =
+          '<div class="card"><h3>Dataset not loaded</h3><p>Ensure <code>dashboard/data.js</code> is in the same directory.</p></div>';
+        return;
+      }
+
+      // Unpack tuple indices for speed
+      // facts: [0:orderIdx, 1:year, 2:month, 3:custIdx, 4:prodIdx, 5:geoIdx, 6:shipIdx, 7:shipDays, 8:sales, 9:qty, 10:discount, 11:profit, 12:estCost]
+      // customers: [0:id, 1:name, 2:segment, 3:orders, 4:ltSales, 5:ltProfit, 6:recency, 7:tier]
+      // products: [0:id, 1:name, 2:category, 3:subCategory]
+      // geos: [0:region, 1:state, 2:city, 3:postal]
+
+      const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const CAT_COLORS = { Technology: "#1e3a8a", Furniture: "#0ea5e9", "Office Supplies": "#10b981" };
+      const SEG_COLORS = { Consumer: "#2563eb", Corporate: "#10b981", "Home Office": "#8b5cf6" };
+      const REG_COLORS = { West: "#059669", East: "#2563eb", South: "#0ea5e9", Central: "#f59e0b" };
+
+      const state = {
+        page: 1,
+        year: "ALL",
+        region: "ALL",
+        segment: "ALL",
+        category: "ALL",
+        stateFilter: "ALL",
+        discountCap: 20, // %
+        stateSortCol: "profit",
+        stateSortAsc: true
+      };
+
+      // Populate Slicers
+      const years = [...new Set(D.facts.map((f) => f[1]))].sort();
+      const regions = [...new Set(D.geos.map((g) => g[0]))].sort();
+      const segments = [...new Set(D.customers.map((c) => c[2]))].sort();
+      const categories = [...new Set(D.products.map((p) => p[2]))].sort();
+
+      function fillSelect(id, vals) {
+        const sel = document.getElementById(id);
+        vals.forEach((v) => {
+          const opt = document.createElement("option");
+          opt.value = String(v);
+          opt.textContent = String(v);
+          sel.appendChild(opt);
+        });
+      }
+      fillSelect("fYear", years);
+      fillSelect("fRegion", regions);
+      fillSelect("fSegment", segments);
+      fillSelect("fCategory", categories);
+
+      // Event wiring
+      document.getElementById("fYear").addEventListener("change", (e) => { state.year = e.target.value; render(); });
+      document.getElementById("fRegion").addEventListener("change", (e) => { state.region = e.target.value; state.stateFilter = "ALL"; render(); });
+      document.getElementById("fSegment").addEventListener("change", (e) => { state.segment = e.target.value; render(); });
+      document.getElementById("fCategory").addEventListener("change", (e) => { state.category = e.target.value; render(); });
+      document.getElementById("btnReset").addEventListener("click", () => {
+        state.year = "ALL"; state.region = "ALL"; state.segment = "ALL"; state.category = "ALL"; state.stateFilter = "ALL";
+        document.getElementById("fYear").value = "ALL";
+        document.getElementById("fRegion").value = "ALL";
+        document.getElementById("fSegment").value = "ALL";
+        document.getElementById("fCategory").value = "ALL";
+        render();
+      });
+
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.page = Number(btn.dataset.page);
+          render();
+        });
+      });
+
+      // Formatters
+      const fmt$ = (n) => {
+        const sign = n < 0 ? "-" : "";
+        const abs = Math.abs(n);
+        if (abs >= 1e6) return sign + "$" + (abs / 1e6).toFixed(2) + "M";
+        if (abs >= 1e3) return sign + "$" + abs.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return sign + "$" + abs.toFixed(2);
+      };
+      const fmtShort$ = (n) => {
+        const sign = n < 0 ? "-" : "";
+        const abs = Math.abs(n);
+        if (abs >= 1e6) return sign + "$" + (abs / 1e6).toFixed(2) + "M";
+        if (abs >= 1e3) return sign + "$" + (abs / 1e3).toFixed(1) + "K";
+        return sign + "$" + abs.toFixed(0);
+      };
+      const fmtInt = (n) => Math.round(n).toLocaleString("en-US");
+      const fmtPct = (n) => (isFinite(n) ? n.toFixed(2) + "%" : "0.00%");
+      const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+      // Tooltip helpers
+      const tip = document.getElementById("tooltip");
+      function bindTooltips() {
+        document.querySelectorAll("[data-tip]").forEach((el) => {
+          el.addEventListener("mouseenter", (e) => {
+            tip.innerHTML = el.getAttribute("data-tip");
+            tip.style.display = "block";
+            moveTip(e);
+          });
+          el.addEventListener("mousemove", moveTip);
+          el.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+        });
+      }
+      function moveTip(e) {
+        const x = Math.min(e.clientX + 14, window.innerWidth - 285);
+        const y = Math.min(e.clientY + 14, window.innerHeight - 130);
+        tip.style.left = x + "px";
+        tip.style.top = y + "px";
+      }
+
+      // Filter facts according to active slicers
+      function getFilteredFacts(ignoreYear = false) {
+        const yFilter = ignoreYear ? "ALL" : state.year;
+        const out = [];
+        for (let i = 0; i < D.facts.length; i++) {
+          const f = D.facts[i];
+          if (yFilter !== "ALL" && String(f[1]) !== yFilter) continue;
+          const g = D.geos[f[5]];
+          if (state.region !== "ALL" && g[0] !== state.region) continue;
+          if (state.stateFilter !== "ALL" && g[1] !== state.stateFilter) continue;
+          const c = D.customers[f[3]];
+          if (state.segment !== "ALL" && c[2] !== state.segment) continue;
+          const p = D.products[f[4]];
+          if (state.category !== "ALL" && p[2] !== state.category) continue;
+          out.push(f);
+        }
+        return out;
+      }
+
+      function aggregate(facts) {
+        let sales = 0, profit = 0, cost = 0, qty = 0, discSum = 0, shipDaysSum = 0, lossLines = 0, grossLoss = 0, grossProfit = 0;
+        const orderSet = new Set();
+        const custSet = new Set();
+        const stateSet = new Set();
+
+        for (let i = 0; i < facts.length; i++) {
+          const f = facts[i];
+          orderSet.add(f[0]);
+          custSet.add(f[3]);
+          stateSet.add(D.geos[f[5]][1]);
+          sales += f[8];
+          qty += f[9];
+          discSum += f[10];
+          profit += f[11];
+          cost += f[12];
+          shipDaysSum += f[7];
+          if (f[11] < 0) { lossLines++; grossLoss += f[11]; }
+          else { grossProfit += f[11]; }
+        }
+        const orders = orderSet.size;
+        const customers = custSet.size;
+        return {
+          lines: facts.length,
+          orders,
+          customers,
+          states: stateSet.size,
+          sales,
+          profit,
+          cost,
+          qty,
+          margin: sales ? (profit / sales) * 100 : 0,
+          aov: orders ? sales / orders : 0,
+          avgDisc: facts.length ? (discSum / facts.length) * 100 : 0,
+          avgShipDays: facts.length ? shipDaysSum / facts.length : 0,
+          revPerCust: customers ? sales / customers : 0,
+          profPerCust: customers ? profit / customers : 0,
+          ordersPerCust: customers ? orders / customers : 0,
+          avgUnitPrice: qty ? sales / qty : 0,
+          lossLines,
+          lossPct: facts.length ? (lossLines / facts.length) * 100 : 0,
+          grossLoss,
+          grossProfit
+        };
+      }
+
+      function renderChips(facts) {
+        const chips = [];
+        if (state.year !== "ALL") chips.push(["Year", state.year, () => { state.year = "ALL"; document.getElementById("fYear").value = "ALL"; }]);
+        if (state.region !== "ALL") chips.push(["Region", state.region, () => { state.region = "ALL"; document.getElementById("fRegion").value = "ALL"; }]);
+        if (state.stateFilter !== "ALL") chips.push(["State", state.stateFilter, () => { state.stateFilter = "ALL"; }]);
+        if (state.segment !== "ALL") chips.push(["Segment", state.segment, () => { state.segment = "ALL"; document.getElementById("fSegment").value = "ALL"; }]);
+        if (state.category !== "ALL") chips.push(["Category", state.category, () => { state.category = "ALL"; document.getElementById("fCategory").value = "ALL"; }]);
+
+        const container = document.getElementById("activeChips");
+        if (chips.length === 0) {
+          container.innerHTML = '<span>Active Scope: <strong>All Years (2014&ndash;2017) &middot; All Regions &middot; All Segments &middot; All Categories</strong></span>';
+        } else {
+          container.innerHTML = "<span>Active Filters:</span>" + chips.map((c, idx) =>
+            `<span class="chip">${esc(c[0])}: ${esc(c[1])} <button data-chip="${idx}" title="Clear">&times;</button></span>`
+          ).join("");
+          container.querySelectorAll("button[data-chip]").forEach((b) => {
+            b.addEventListener("click", () => { chips[Number(b.dataset.chip)][2](); render(); });
+          });
+        }
+        document.getElementById("rowCounter").textContent = `Showing ${fmtInt(facts.length)} of ${fmtInt(D.facts.length)} order lines`;
+      }
+
+      function toggleSlicer(key, val) {
+        state[key] = state[key] === val ? "ALL" : val;
+        if (key === "year") document.getElementById("fYear").value = state.year;
+        if (key === "region") { document.getElementById("fRegion").value = state.region; state.stateFilter = "ALL"; }
+        if (key === "segment") document.getElementById("fSegment").value = state.segment;
+        if (key === "category") document.getElementById("fCategory").value = state.category;
+        render();
+      }
+
+      // Reusable SVG Monthly Combo Chart (Sales bars + Margin/3M Avg line)
+      function buildMonthlyComboSVG(facts, showMovingAvg = false) {
+        const map = new Map();
+        for (const f of facts) {
+          const ym = `${f[1]}-${String(f[2]).padStart(2, "0")}`;
+          const cur = map.get(ym) || { ym, year: f[1], month: f[2], sales: 0, profit: 0 };
+          cur.sales += f[8]; cur.profit += f[11];
+          map.set(ym, cur);
+        }
+        const series = [...map.values()].sort((a, b) => a.ym.localeCompare(b.ym));
+        if (!series.length) return '<p style="color:#64748b;font-size:12px;">No data for current filter selection.</p>';
+
+        const W = 740, H = 250, padL = 54, padR = 46, padT = 18, padB = 34;
+        const innerW = W - padL - padR, innerH = H - padT - padB;
+        const maxSales = Math.max(...series.map((s) => s.sales), 1) * 1.1;
+        const margins = series.map((s) => (s.sales ? (s.profit / s.sales) * 100 : 0));
+        const minM = Math.min(-10, ...margins), maxM = Math.max(30, ...margins);
+        const bw = Math.max(4, innerW / series.length - 3);
+
+        // 3M moving average
+        const ma3 = series.map((_, i) => {
+          const start = Math.max(0, i - 2);
+          let sum = 0;
+          for (let j = start; j <= i; j++) sum += series[j].sales;
+          return sum / (i - start + 1);
+        });
+
+        let svg = `<svg viewBox="0 0 ${W} ${H}" class="svg-box">`;
+        // Gridlines
+        for (let g = 0; g <= 4; g++) {
+          const y = padT + (innerH * g) / 4;
+          const val = maxSales * (1 - g / 4);
+          svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+          svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${fmtShort$(val)}</text>`;
+        }
+
+        const linePts = [];
+        series.forEach((s, i) => {
+          const x = padL + (i + 0.5) * (innerW / series.length);
+          const barH = (s.sales / maxSales) * innerH;
+          const y = padT + innerH - barH;
+          const margin = s.sales ? (s.profit / s.sales) * 100 : 0;
+          const color = margin < 0 ? "#ef4444" : s.month >= 9 ? "#1e3a8a" : "#3b82f6";
+          const tipHtml = `<strong>${MONTHS[s.month - 1]} ${s.year}</strong><br>Sales: ${fmt$(s.sales)}<br>Profit: ${fmt$(s.profit)}<br>Margin: ${fmtPct(margin)}`;
+
+          svg += `<rect x="${x - bw / 2}" y="${y}" width="${bw}" height="${barH}" rx="2" fill="${color}" opacity="0.88" data-tip="${esc(tipHtml)}" style="cursor:pointer"/>`;
+
+          if (showMovingAvg) {
+            const my = padT + innerH - (ma3[i] / maxSales) * innerH;
+            linePts.push(`${x.toFixed(1)},${my.toFixed(1)}`);
+          } else {
+            const my = padT + innerH - ((margin - minM) / (maxM - minM || 1)) * innerH;
+            linePts.push(`${x.toFixed(1)},${my.toFixed(1)}`);
+          }
+
+          if (series.length <= 15 || s.month === 1 || i === series.length - 1) {
+            const lbl = series.length <= 15 ? MONTHS[s.month - 1] : `${MONTHS[s.month - 1]} '${String(s.year).slice(2)}`;
+            svg += `<text x="${x}" y="${H - 12}" text-anchor="middle" font-size="9.5" fill="#64748b">${lbl}</text>`;
+          }
+        });
+
+        svg += `<polyline fill="none" stroke="${showMovingAvg ? "#f59e0b" : "#10b981"}" stroke-width="2.3" points="${linePts.join(" ")}"/>`;
+        if (!showMovingAvg) {
+          for (let g = 0; g <= 2; g++) {
+            const y = padT + (innerH * g) / 2;
+            const mv = maxM - ((maxM - minM) * g) / 2;
+            svg += `<text x="${W - padR + 6}" y="${y + 4}" font-size="10" fill="#059669">${mv.toFixed(0)}%</text>`;
+          }
+        }
+        svg += `</svg>`;
+        svg += `<div class="chart-legend">
+          <span><span class="legend-dot" style="background:#3b82f6"></span>Monthly Sales (Jan&ndash;Aug)</span>
+          <span><span class="legend-dot" style="background:#1e3a8a"></span>Peak Season (Sep&ndash;Dec)</span>
+          <span><span class="legend-dot" style="background:${showMovingAvg ? "#f59e0b" : "#10b981"}"></span>${showMovingAvg ? "3-Month Moving Avg" : "Profit Margin %"}</span>
+        </div>`;
+        return svg;
+      }
+
+      function buildDonutSVG(items, totalVal, onClickAttr) {
+        if (!items.length || totalVal <= 0) return '<p style="color:#64748b;font-size:12px;">No data</p>';
+        const cx = 100, cy = 100, r = 72, strokeW = 28;
+        const circ = 2 * Math.PI * r;
+        let offset = 0;
+        let arcs = "";
+        items.forEach((it) => {
+          const frac = it.sales / totalVal;
+          const dash = frac * circ;
+          const tipHtml = `<strong>${esc(it.label)}</strong><br>Sales: ${fmt$(it.sales)} (${(frac * 100).toFixed(1)}%)<br>Profit: ${fmt$(it.profit)}<br>Margin: ${fmtPct(it.margin)}`;
+          arcs += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${it.color}" stroke-width="${strokeW}"
+            stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}"
+            transform="rotate(-90 ${cx} ${cy})" data-tip="${esc(tipHtml)}" ${onClickAttr ? `data-filter-val="${esc(it.label)}" style="cursor:pointer"` : ""}/>`;
+          offset += dash;
+        });
+
+        const legend = items.map((it) => {
+          const share = ((it.sales / totalVal) * 100).toFixed(1);
+          return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:6px;background:#f8fafc;margin-bottom:6px;cursor:pointer;" ${onClickAttr ? `data-filter-val="${esc(it.label)}"` : ""}>
+            <span style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;">
+              <span style="width:10px;height:10px;border-radius:3px;background:${it.color};display:inline-block;"></span>${esc(it.label)}
+            </span>
+            <span style="font-size:12px;font-variant-numeric:tabular-nums;">
+              <strong>${fmtShort$(it.sales)}</strong> (${share}%) &middot; <span class="${it.profit >= 0 ? "pos" : "neg"}">${fmtPct(it.margin)}</span>
+            </span>
+          </div>`;
+        }).join("");
+
+        return `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;">
+          <svg width="200" height="200" viewBox="0 0 200 200" style="flex-shrink:0;">
+            ${arcs}
+            <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="11" fill="#64748b" font-weight="600">TOTAL SALES</text>
+            <text x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="15" fill="#0f172a" font-weight="800">${fmtShort$(totalVal)}</text>
+          </svg>
+          <div style="flex:1;min-width:190px;">${legend}</div>
+        </div>`;
+      }
+
+      // ======================================================================
+      // PAGE RENDERERS
+      // ======================================================================
+      function renderPage1(facts, kpi) {
+        // YoY calculation when a specific year is selected vs overall
+        let salesBadge = `<span class="badge badge-info">4-Year Cumulative</span>`;
+        let profBadge = `<span class="badge badge-good">Net Profitable</span>`;
+        if (state.year !== "ALL" && Number(state.year) > 2014) {
+          const prevY = String(Number(state.year) - 1);
+          const allFacts = getFilteredFacts(true);
+          const prevFacts = allFacts.filter((f) => String(f[1]) === prevY);
+          const prevK = aggregate(prevFacts);
+          if (prevK.sales > 0) {
+            const syoy = ((kpi.sales - prevK.sales) / prevK.sales) * 100;
+            salesBadge = `<span class="badge ${syoy >= 0 ? "badge-good" : "badge-bad"}">${syoy >= 0 ? "+" : ""}${syoy.toFixed(1)}% YoY</span>`;
+          }
+          if (prevK.profit !== 0) {
+            const pyoy = ((kpi.profit - prevK.profit) / Math.abs(prevK.profit)) * 100;
+            profBadge = `<span class="badge ${pyoy >= 0 ? "badge-good" : "badge-bad"}">${pyoy >= 0 ? "+" : ""}${pyoy.toFixed(1)}% YoY</span>`;
+          }
+        }
+
+        // Category breakdown
+        const catMap = new Map();
+        const regMap = new Map();
+        const prodMap = new Map();
+        for (const f of facts) {
+          const p = D.products[f[4]];
+          const g = D.geos[f[5]];
+          const cObj = catMap.get(p[2]) || { label: p[2], sales: 0, profit: 0, color: CAT_COLORS[p[2]] || "#64748b" };
+          cObj.sales += f[8]; cObj.profit += f[11]; catMap.set(p[2], cObj);
+
+          const rObj = regMap.get(g[0]) || { label: g[0], sales: 0, profit: 0, disc: 0, n: 0 };
+          rObj.sales += f[8]; rObj.profit += f[11]; rObj.disc += f[10]; rObj.n++; regMap.set(g[0], rObj);
+
+          const pKey = f[4];
+          const pObj = prodMap.get(pKey) || { name: p[1], sub: p[3], cat: p[2], sales: 0, profit: 0, qty: 0 };
+          pObj.sales += f[8]; pObj.profit += f[11]; pObj.qty += f[9]; prodMap.set(pKey, pObj);
+        }
+        const cats = [...catMap.values()].map((c) => ({ ...c, margin: c.sales ? (c.profit / c.sales) * 100 : 0 })).sort((a, b) => b.sales - a.sales);
+        const regs = [...regMap.values()].map((r) => ({ ...r, margin: r.sales ? (r.profit / r.sales) * 100 : 0, avgDisc: r.n ? (r.disc / r.n) * 100 : 0 })).sort((a, b) => b.sales - a.sales);
+        const maxRegSales = Math.max(...regs.map((r) => r.sales), 1);
+        const topProds = [...prodMap.values()].sort((a, b) => b.sales - a.sales).slice(0, 10);
+
+        return `
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Total Revenue</div>
+              <div class="kpi-value">${fmt$(kpi.sales)}</div>
+              <div class="kpi-sub">${salesBadge}<span>${fmtInt(kpi.qty)} units sold</span></div>
+            </div>
+            <div class="kpi-card ${kpi.profit >= 0 ? "good" : "bad"}">
+              <div class="kpi-label">Total Net Profit</div>
+              <div class="kpi-value">${fmt$(kpi.profit)}</div>
+              <div class="kpi-sub">${profBadge}<span>Gross Loss: ${fmtShort$(kpi.grossLoss)}</span></div>
+            </div>
+            <div class="kpi-card ${kpi.margin >= 12 ? "good" : kpi.margin >= 0 ? "warn" : "bad"}">
+              <div class="kpi-label">Profit Margin %</div>
+              <div class="kpi-value">${fmtPct(kpi.margin)}</div>
+              <div class="kpi-sub"><span>Avg Discount: ${fmtPct(kpi.avgDisc)}</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Total Orders</div>
+              <div class="kpi-value">${fmtInt(kpi.orders)}</div>
+              <div class="kpi-sub"><span>${fmtInt(kpi.customers)} active customers</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Avg Order Value (AOV)</div>
+              <div class="kpi-value">${fmt$(kpi.aov)}</div>
+              <div class="kpi-sub"><span>Avg Ship: ${kpi.avgShipDays.toFixed(1)} days</span></div>
+            </div>
+          </div>
+
+          <div class="insight-strip">
+            <strong>Executive Pulse:</strong> Revenue shows sharp <strong>Q4 seasonality</strong> (Sep&ndash;Dec spikes) and grew from $484.0K (2014) to $733.2K (2017).
+            However, <strong>${fmtInt(kpi.lossLines)} order lines (${fmtPct(kpi.lossPct)})</strong> are unprofitable, eroding <strong>${fmt$(Math.abs(kpi.grossLoss))}</strong> in margin due to deep discounting (&gt;20%).
+          </div>
+
+          <div class="grid-60-40">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Monthly Revenue &amp; Profit Margin Trend</div>
+                  <div class="card-subtitle">Seasonality peaks in Sep&ndash;Dec; red bars indicate net-negative margin months</div>
+                </div>
+                <span class="hint">Hover bars</span>
+              </div>
+              ${buildMonthlyComboSVG(facts, false)}
+            </div>
+            <div class="card" id="catDonutCard">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Revenue &amp; Margin by Category</div>
+                  <div class="card-subtitle">Click a category to cross-filter the entire dashboard</div>
+                </div>
+                <span class="hint">Click to filter</span>
+              </div>
+              ${buildDonutSVG(cats, kpi.sales, true)}
+            </div>
+          </div>
+
+          <div class="grid-40-60" style="margin-top:16px;">
+            <div class="card" id="regBarsCard">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Regional Sales vs Profit</div>
+                  <div class="card-subtitle">Click a region to filter &middot; Central lags on margin due to 24% avg discount</div>
+                </div>
+                <span class="hint">Click to filter</span>
+              </div>
+              <div class="bar-list">
+                ${regs.map((r) => `
+                  <div class="bar-item" data-reg-filter="${esc(r.label)}" data-tip="<strong>${esc(r.label)} Region</strong><br>Sales: ${fmt$(r.sales)}<br>Profit: ${fmt$(r.profit)}<br>Margin: ${fmtPct(r.margin)}<br>Avg Discount: ${fmtPct(r.avgDisc)}">
+                    <div class="bar-top">
+                      <span class="bar-name">${esc(r.label)} <span class="badge ${r.margin >= 13 ? "badge-good" : r.margin >= 10 ? "badge-info" : "badge-warn"}">${fmtPct(r.margin)}</span></span>
+                      <span class="bar-val">${fmtShort$(r.sales)} &middot; <span class="${r.profit >= 0 ? "pos" : "neg"}">${fmtShort$(r.profit)}</span></span>
+                    </div>
+                    <div class="bar-track">
+                      <div class="bar-fill" style="width:${(r.sales / maxRegSales) * 100}%;background:${REG_COLORS[r.label] || "#2563eb"}"></div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Top 10 Products by Revenue</div>
+                  <div class="card-subtitle">Watch high-revenue loss-makers like Cisco EX90 &amp; GBC DocuBind P400</div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Product Name</th><th>Sub-Category</th><th class="num">Units</th><th class="num">Sales</th><th class="num">Profit</th><th class="num">Margin</th></tr>
+                  </thead>
+                  <tbody>
+                    ${topProds.map((p) => {
+                      const m = p.sales ? (p.profit / p.sales) * 100 : 0;
+                      return `<tr>
+                        <td title="${esc(p.name)}">${esc(p.name.length > 44 ? p.name.slice(0, 44) + "..." : p.name)}</td>
+                        <td>${esc(p.sub)}</td>
+                        <td class="num">${fmtInt(p.qty)}</td>
+                        <td class="num"><strong>${fmt$(p.sales)}</strong></td>
+                        <td class="num ${p.profit >= 0 ? "pos" : "neg"}">${fmt$(p.profit)}</td>
+                        <td class="num"><span class="badge ${m >= 20 ? "badge-good" : m >= 0 ? "badge-info" : "badge-bad"}">${fmtPct(m)}</span></td>
+                      </tr>`;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPage2(facts, kpi) {
+        // Yearly summary (respecting non-year filters)
+        const nonYearFacts = getFilteredFacts(true);
+        const yrMap = new Map();
+        for (const f of nonYearFacts) {
+          const y = f[1];
+          const cur = yrMap.get(y) || { year: y, sales: 0, profit: 0, qty: 0, orders: new Set() };
+          cur.sales += f[8]; cur.profit += f[11]; cur.qty += f[9]; cur.orders.add(f[0]);
+          yrMap.set(y, cur);
+        }
+        const yrArr = [...yrMap.values()].sort((a, b) => a.year - b.year);
+        const maxYrSales = Math.max(...yrArr.map((y) => y.sales), 1);
+
+        // Sub-category matrix & Top 15 products
+        const subMap = new Map();
+        const prodMap = new Map();
+        for (const f of facts) {
+          const p = D.products[f[4]];
+          const sKey = p[2] + "|" + p[3];
+          const sObj = subMap.get(sKey) || { cat: p[2], sub: p[3], sales: 0, profit: 0, qty: 0, disc: 0, n: 0 };
+          sObj.sales += f[8]; sObj.profit += f[11]; sObj.qty += f[9]; sObj.disc += f[10]; sObj.n++;
+          subMap.set(sKey, sObj);
+
+          const pObj = prodMap.get(f[4]) || { name: p[1], sub: p[3], sales: 0, profit: 0 };
+          pObj.sales += f[8]; pObj.profit += f[11];
+          prodMap.set(f[4], pObj);
+        }
+        const subs = [...subMap.values()].sort((a, b) => b.sales - a.sales);
+        const top15 = [...prodMap.values()].sort((a, b) => b.sales - a.sales).slice(0, 15);
+        const maxP = Math.max(...top15.map((p) => p.sales), 1);
+
+        return `
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Filtered Sales</div><div class="kpi-value">${fmt$(kpi.sales)}</div><div class="kpi-sub"><span>${fmtInt(kpi.lines)} line items</span></div></div>
+            <div class="kpi-card good"><div class="kpi-label">Total Units Sold</div><div class="kpi-value">${fmtInt(kpi.qty)}</div><div class="kpi-sub"><span>${(kpi.qty / (kpi.orders || 1)).toFixed(1)} units / order</span></div></div>
+            <div class="kpi-card"><div class="kpi-label">Avg Unit Selling Price</div><div class="kpi-value">${fmt$(kpi.avgUnitPrice)}</div><div class="kpi-sub"><span>Sales / Total Units</span></div></div>
+            <div class="kpi-card"><div class="kpi-label">Average Order Value</div><div class="kpi-value">${fmt$(kpi.aov)}</div><div class="kpi-sub"><span>Across ${fmtInt(kpi.orders)} orders</span></div></div>
+            <div class="kpi-card"><div class="kpi-label">Avg Shipping Lead</div><div class="kpi-value">${kpi.avgShipDays.toFixed(2)} d</div><div class="kpi-sub"><span>Order to Ship Date</span></div></div>
+          </div>
+
+          <div class="grid-40-60">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Yearly Growth Trajectory (Click Year to Filter)</div>
+                  <div class="card-subtitle">2016 (+29.5%) and 2017 (+20.4%) drove accelerating top-line expansion</div>
+                </div>
+              </div>
+              <div class="bar-list">
+                ${yrArr.map((y, idx) => {
+                  const prev = idx > 0 ? yrArr[idx - 1].sales : null;
+                  const yoy = prev ? ((y.sales - prev) / prev) * 100 : null;
+                  const m = y.sales ? (y.profit / y.sales) * 100 : 0;
+                  const isSel = state.year === String(y.year);
+                  return `<div class="bar-item" data-year-filter="${y.year}" style="${isSel ? "background:#eff6ff;outline:1px solid #93c5fd;" : ""}">
+                    <div class="bar-top">
+                      <span class="bar-name">${y.year} (${fmtInt(y.orders.size)} orders)
+                        ${yoy !== null ? `<span class="badge ${yoy >= 0 ? "badge-good" : "badge-bad"}">${yoy >= 0 ? "+" : ""}${yoy.toFixed(1)}% YoY</span>` : `<span class="badge badge-info">Base Year</span>`}
+                      </span>
+                      <span class="bar-val">${fmt$(y.sales)} &middot; <span class="pos">${fmtShort$(y.profit)}</span> (${fmtPct(m)})</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${(y.sales / maxYrSales) * 100}%;background:#1e3a8a"></div></div>
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Monthly Sales vs 3-Month Moving Average</div>
+                  <div class="card-subtitle">Smoothed trend confirms strong H2 momentum and Q4 inventory surges</div>
+                </div>
+              </div>
+              ${buildMonthlyComboSVG(facts, true)}
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Category &amp; Sub-Category Performance Matrix</div>
+                  <div class="card-subtitle">Sorted by Total Revenue &mdash; highlights margin spread across 17 sub-categories</div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Category</th><th>Sub-Category</th><th class="num">Units</th><th class="num">Sales</th><th class="num">Profit</th><th class="num">Margin</th><th class="num">Avg Disc</th></tr>
+                  </thead>
+                  <tbody>
+                    ${subs.map((s) => {
+                      const m = s.sales ? (s.profit / s.sales) * 100 : 0;
+                      const d = s.n ? (s.disc / s.n) * 100 : 0;
+                      return `<tr>
+                        <td>${esc(s.cat)}</td>
+                        <td><strong>${esc(s.sub)}</strong></td>
+                        <td class="num">${fmtInt(s.qty)}</td>
+                        <td class="num">${fmt$(s.sales)}</td>
+                        <td class="num ${s.profit >= 0 ? "pos" : "neg"}">${fmt$(s.profit)}</td>
+                        <td class="num"><span class="badge ${m >= 20 ? "badge-good" : m >= 0 ? "badge-info" : "badge-bad"}">${fmtPct(m)}</span></td>
+                        <td class="num">${fmtPct(d)}</td>
+                      </tr>`;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Top 15 Revenue-Generating Products</div>
+                  <div class="card-subtitle">Green = &ge;20% margin &middot; Blue = 0&ndash;20% &middot; Red = Loss-making</div>
+                </div>
+              </div>
+              <div class="bar-list" style="max-height:360px;overflow-y:auto;">
+                ${top15.map((p) => {
+                  const m = p.sales ? (p.profit / p.sales) * 100 : 0;
+                  const col = p.profit < 0 ? "#dc2626" : m >= 20 ? "#059669" : "#2563eb";
+                  return `<div class="bar-item" data-tip="<strong>${esc(p.name)}</strong><br>${esc(p.sub)}<br>Sales: ${fmt$(p.sales)}<br>Profit: ${fmt$(p.profit)} (${fmtPct(m)})">
+                    <div class="bar-top">
+                      <span class="bar-name">${esc(p.name)}</span>
+                      <span class="bar-val">${fmtShort$(p.sales)} (<span class="${p.profit >= 0 ? "pos" : "neg"}">${fmtShort$(p.profit)}</span>)</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${(p.sales / maxP) * 100}%;background:${col}"></div></div>
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPage3(facts, kpi) {
+        const segMap = new Map();
+        const tierMap = new Map();
+        const shipMap = new Map();
+        const custAgg = new Map();
+        const custOrderSets = new Map();
+
+        for (const f of facts) {
+          const c = D.customers[f[3]];
+          const seg = c[2], tier = c[7], sm = D.shipModes[f[6]];
+
+          const sObj = segMap.get(seg) || { label: seg, sales: 0, profit: 0, custs: new Set(), orders: new Set() };
+          sObj.sales += f[8]; sObj.profit += f[11]; sObj.custs.add(f[3]); sObj.orders.add(f[0]);
+          segMap.set(seg, sObj);
+
+          const tObj = tierMap.get(tier) || { tier, sales: 0, profit: 0, custs: new Set() };
+          tObj.sales += f[8]; tObj.profit += f[11]; tObj.custs.add(f[3]);
+          tierMap.set(tier, tObj);
+
+          const shObj = shipMap.get(sm) || { mode: sm, sales: 0, profit: 0, days: 0, n: 0, orders: new Set() };
+          shObj.sales += f[8]; shObj.profit += f[11]; shObj.days += f[7]; shObj.n++; shObj.orders.add(f[0]);
+          shipMap.set(sm, shObj);
+
+          const ca = custAgg.get(f[3]) || { name: c[1], seg, tier, sales: 0, profit: 0, disc: 0, n: 0, orders: new Set() };
+          ca.sales += f[8]; ca.profit += f[11]; ca.disc += f[10]; ca.n++; ca.orders.add(f[0]);
+          custAgg.set(f[3], ca);
+
+          const co = custOrderSets.get(f[3]) || new Set();
+          co.add(f[0]);
+          custOrderSets.set(f[3], co);
+        }
+
+        let repeatCusts = 0;
+        custOrderSets.forEach((os) => { if (os.size > 1) repeatCusts++; });
+        const repeatRate = kpi.customers ? (repeatCusts / kpi.customers) * 100 : 0;
+
+        const segs = [...segMap.values()].map((s) => ({
+          ...s, margin: s.sales ? (s.profit / s.sales) * 100 : 0, color: SEG_COLORS[s.label] || "#2563eb"
+        })).sort((a, b) => b.profit - a.profit);
+        const maxSegSales = Math.max(...segs.map((s) => s.sales), 1);
+
+        const tiers = [...tierMap.values()].sort((a, b) => b.profit - a.profit);
+        const ships = [...shipMap.values()].sort((a, b) => b.orders.size - a.orders.size);
+        const allCusts = [...custAgg.values()];
+        const topCusts = [...allCusts].sort((a, b) => b.profit - a.profit).slice(0, 10);
+        const botCusts = [...allCusts].sort((a, b) => a.profit - b.profit).slice(0, 10);
+
+        return `
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">Active Customers</div><div class="kpi-value">${fmtInt(kpi.customers)}</div><div class="kpi-sub"><span>${fmtInt(repeatCusts)} repeat buyers</span></div></div>
+            <div class="kpi-card good"><div class="kpi-label">Repeat Customer Rate</div><div class="kpi-value">${fmtPct(repeatRate)}</div><div class="kpi-sub"><span>&gt;1 order in selected scope</span></div></div>
+            <div class="kpi-card"><div class="kpi-label">Revenue / Customer</div><div class="kpi-value">${fmt$(kpi.revPerCust)}</div><div class="kpi-sub"><span>Customer LTV (period)</span></div></div>
+            <div class="kpi-card good"><div class="kpi-label">Profit / Customer</div><div class="kpi-value">${fmt$(kpi.profPerCust)}</div><div class="kpi-sub"><span>Net contribution</span></div></div>
+            <div class="kpi-card"><div class="kpi-label">Orders / Customer</div><div class="kpi-value">${kpi.ordersPerCust.toFixed(2)}</div><div class="kpi-sub"><span>Purchase frequency</span></div></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Customer Segment Performance (Click to Filter)</div>
+                  <div class="card-subtitle">Consumer leads total profit ($134.1K), while Home Office achieves highest margin (14.05%)</div>
+                </div>
+                <span class="hint">Click to filter</span>
+              </div>
+              <div class="bar-list">
+                ${segs.map((s) => `
+                  <div class="bar-item" data-seg-filter="${esc(s.label)}" data-tip="<strong>${esc(s.label)}</strong><br>Customers: ${s.custs.size}<br>Orders: ${s.orders.size}<br>Sales: ${fmt$(s.sales)}<br>Profit: ${fmt$(s.profit)} (${fmtPct(s.margin)})">
+                    <div class="bar-top">
+                      <span class="bar-name">${esc(s.label)} (${s.custs.size} customers) <span class="badge badge-good">${fmtPct(s.margin)}</span></span>
+                      <span class="bar-val">${fmtShort$(s.sales)} &middot; <span class="pos">${fmtShort$(s.profit)}</span></span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${(s.sales / maxSegSales) * 100}%;background:${s.color}"></div></div>
+                  </div>
+                `).join("")}
+              </div>
+              <div style="margin-top:16px;">
+                <div class="card-title" style="font-size:13px;margin-bottom:8px;">Shipping Mode Fulfillment Analysis</div>
+                <table>
+                  <thead><tr><th>Ship Mode</th><th class="num">Orders</th><th class="num">Avg Days</th><th class="num">Sales</th><th class="num">Margin</th></tr></thead>
+                  <tbody>
+                    ${ships.map((sh) => {
+                      const m = sh.sales ? (sh.profit / sh.sales) * 100 : 0;
+                      return `<tr>
+                        <td><strong>${esc(sh.mode)}</strong></td>
+                        <td class="num">${fmtInt(sh.orders.size)}</td>
+                        <td class="num">${(sh.days / (sh.n || 1)).toFixed(2)} d</td>
+                        <td class="num">${fmtShort$(sh.sales)}</td>
+                        <td class="num"><span class="badge badge-info">${fmtPct(m)}</span></td>
+                      </tr>`;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Customer Lifetime Value Tiers (RFM Segmentation)</div>
+                  <div class="card-subtitle">89 VIP Champions generate $136.8K profit, while 155 At-Risk customers lose -$71.2K</div>
+                </div>
+              </div>
+              <table>
+                <thead><tr><th>Customer Tier</th><th class="num">Customers</th><th class="num">Sales</th><th class="num">Net Profit</th><th class="num">Margin</th></tr></thead>
+                <tbody>
+                  ${tiers.map((t) => {
+                    const m = t.sales ? (t.profit / t.sales) * 100 : 0;
+                    return `<tr>
+                      <td><strong>${esc(t.tier)}</strong></td>
+                      <td class="num">${fmtInt(t.custs.size)}</td>
+                      <td class="num">${fmt$(t.sales)}</td>
+                      <td class="num ${t.profit >= 0 ? "pos" : "neg"}">${fmt$(t.profit)}</td>
+                      <td class="num"><span class="badge ${m >= 15 ? "badge-good" : m >= 0 ? "badge-info" : "badge-bad"}">${fmtPct(m)}</span></td>
+                    </tr>`;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="card">
+              <div class="card-header"><div><div class="card-title">Top 10 Most Profitable Customers</div><div class="card-subtitle">High-margin Corporate &amp; Consumer champions</div></div></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Customer</th><th>Segment</th><th class="num">Orders</th><th class="num">Sales</th><th class="num">Profit</th></tr></thead>
+                  <tbody>
+                    ${topCusts.map((c) => `<tr>
+                      <td><strong>${esc(c.name)}</strong></td>
+                      <td>${esc(c.seg)}</td>
+                      <td class="num">${c.orders.size}</td>
+                      <td class="num">${fmt$(c.sales)}</td>
+                      <td class="num pos">${fmt$(c.profit)}</td>
+                    </tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div><div class="card-title">Top 10 Loss-Generating Customers</div><div class="card-subtitle">Heavy discounting on large Machines/Tables orders</div></div></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Customer</th><th>Segment</th><th class="num">Avg Disc</th><th class="num">Sales</th><th class="num">Profit</th></tr></thead>
+                  <tbody>
+                    ${botCusts.map((c) => `<tr>
+                      <td><strong>${esc(c.name)}</strong></td>
+                      <td>${esc(c.seg)}</td>
+                      <td class="num">${fmtPct((c.disc / (c.n || 1)) * 100)}</td>
+                      <td class="num">${fmt$(c.sales)}</td>
+                      <td class="num neg">${fmt$(c.profit)}</td>
+                    </tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPage4(facts, kpi) {
+        const regMap = new Map();
+        const stMap = new Map();
+        for (const f of facts) {
+          const g = D.geos[f[5]];
+          const rObj = regMap.get(g[0]) || { region: g[0], sales: 0, profit: 0, disc: 0, n: 0, orders: new Set(), loss: 0 };
+          rObj.sales += f[8]; rObj.profit += f[11]; rObj.disc += f[10]; rObj.n++; rObj.orders.add(f[0]);
+          if (f[11] < 0) rObj.loss++;
+          regMap.set(g[0], rObj);
+
+          const sObj = stMap.get(g[1]) || { state: g[1], region: g[0], sales: 0, profit: 0, disc: 0, n: 0, orders: new Set() };
+          sObj.sales += f[8]; sObj.profit += f[11]; sObj.disc += f[10]; sObj.n++; sObj.orders.add(f[0]);
+          stMap.set(g[1], sObj);
+        }
+        const regs = [...regMap.values()].map((r) => ({ ...r, margin: r.sales ? (r.profit / r.sales) * 100 : 0, avgDisc: r.n ? (r.disc / r.n) * 100 : 0 })).sort((a, b) => b.profit - a.profit);
+        const states = [...stMap.values()].map((s) => ({ ...s, margin: s.sales ? (s.profit / s.sales) * 100 : 0, avgDisc: s.n ? (s.disc / s.n) * 100 : 0, ordersCount: s.orders.size }));
+
+        const bestReg = regs[0];
+        const worstMarginReg = [...regs].sort((a, b) => a.margin - b.margin)[0];
+        const top10States = [...states].sort((a, b) => b.profit - a.profit).slice(0, 10);
+        const bot10States = [...states].sort((a, b) => a.profit - b.profit).slice(0, 10);
+
+        const sortedTable = [...states].sort((a, b) => {
+          const col = state.stateSortCol;
+          const cmp = typeof a[col] === "string" ? a[col].localeCompare(b[col]) : a[col] - b[col];
+          return state.stateSortAsc ? cmp : -cmp;
+        });
+
+        function tileColors(profit) {
+          if (profit >= 15000) return { bg: "#059669", fg: "#ffffff" };
+          if (profit >= 3000) return { bg: "#a7f3d0", fg: "#064e3b" };
+          if (profit >= 0) return { bg: "#e2e8f0", fg: "#0f172a" };
+          if (profit >= -5000) return { bg: "#fecaca", fg: "#7f1d1d" };
+          return { bg: "#dc2626", fg: "#ffffff" };
+        }
+
+        return `
+          <div class="kpi-grid">
+            <div class="kpi-card good"><div class="kpi-label">Top Profit Region</div><div class="kpi-value">${bestReg ? esc(bestReg.region) : "-"}</div><div class="kpi-sub"><span>${bestReg ? fmt$(bestReg.profit) + " (" + fmtPct(bestReg.margin) + ")" : ""}</span></div></div>
+            <div class="kpi-card warn"><div class="kpi-label">Lowest Margin Region</div><div class="kpi-value">${worstMarginReg ? esc(worstMarginReg.region) : "-"}</div><div class="kpi-sub"><span>${worstMarginReg ? fmtPct(worstMarginReg.margin) + " margin · " + fmtPct(worstMarginReg.avgDisc) + " disc" : ""}</span></div></div>
+            <div class="kpi-card"><div class="kpi-label">States Covered</div><div class="kpi-value">${kpi.states}</div><div class="kpi-sub"><span>Click state tile to drill</span></div></div>
+            <div class="kpi-card"><div class="kpi-label">Regional Avg Discount</div><div class="kpi-value">${fmtPct(kpi.avgDisc)}</div><div class="kpi-sub"><span>Across ${fmtInt(kpi.lines)} lines</span></div></div>
+            <div class="kpi-card bad"><div class="kpi-label">Loss Line Items</div><div class="kpi-value">${fmtInt(kpi.lossLines)}</div><div class="kpi-sub"><span>${fmtPct(kpi.lossPct)} of total lines</span></div></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Regional Scorecard &amp; State Profitability Heatmap</div>
+                <div class="card-subtitle">Click any state tile to filter all charts &middot; Deep red states (TX, OH, PA, IL) suffer 29&ndash;39% average discounting</div>
+              </div>
+              <span class="hint">Click state tile</span>
+            </div>
+            <div class="grid-40-60" style="margin-bottom:0;">
+              <table>
+                <thead><tr><th>Region</th><th class="num">Orders</th><th class="num">Sales</th><th class="num">Profit</th><th class="num">Margin</th><th class="num">Avg Disc</th></tr></thead>
+                <tbody>
+                  ${regs.map((r) => `
+                    <tr data-reg-filter="${esc(r.region)}" style="cursor:pointer;">
+                      <td><strong>${esc(r.region)}</strong></td>
+                      <td class="num">${fmtInt(r.orders.size)}</td>
+                      <td class="num">${fmtShort$(r.sales)}</td>
+                      <td class="num ${r.profit >= 0 ? "pos" : "neg"}">${fmtShort$(r.profit)}</td>
+                      <td class="num"><span class="badge ${r.margin >= 13 ? "badge-good" : r.margin >= 10 ? "badge-info" : "badge-warn"}">${fmtPct(r.margin)}</span></td>
+                      <td class="num">${fmtPct(r.avgDisc)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+              <div class="state-grid">
+                ${[...states].sort((a, b) => b.profit - a.profit).map((s) => {
+                  const tc = tileColors(s.profit);
+                  const active = state.stateFilter === s.state ? "outline:3px solid #1e3a8a;" : "";
+                  return `<div class="state-tile" data-state-filter="${esc(s.state)}" style="background:${tc.bg};color:${tc.fg};${active}"
+                    data-tip="<strong>${esc(s.state)} (${esc(s.region)})</strong><br>Sales: ${fmt$(s.sales)}<br>Profit: ${fmt$(s.profit)}<br>Margin: ${fmtPct(s.margin)}<br>Avg Discount: ${fmtPct(s.avgDisc)}">
+                    <div class="st-name">${esc(s.state)}</div>
+                    <div class="st-val">${fmtShort$(s.profit)}</div>
+                    <div class="st-sub">${fmtPct(s.margin)}</div>
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header"><div><div class="card-title">Top 10 Most Profitable States</div><div class="card-subtitle">California &amp; New York contribute 52.5% of total company net profit</div></div></div>
+              <div class="bar-list">
+                ${top10States.map((s) => {
+                  const maxP = Math.max(...top10States.map((x) => x.profit), 1);
+                  return `<div class="bar-item" data-state-filter="${esc(s.state)}">
+                    <div class="bar-top"><span class="bar-name">${esc(s.state)} (${esc(s.region)})</span><span class="bar-val pos">${fmt$(s.profit)} (${fmtPct(s.margin)})</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${Math.max(0, (s.profit / maxP) * 100)}%;background:#059669"></div></div>
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header"><div><div class="card-title">Bottom 10 Loss-Making States</div><div class="card-subtitle">High discount intensity (&gt;28%) drives systemic losses across these markets</div></div></div>
+              <div class="bar-list">
+                ${bot10States.map((s) => {
+                  const maxL = Math.max(...bot10States.map((x) => Math.abs(x.profit)), 1);
+                  const pct = s.profit < 0 ? (Math.abs(s.profit) / maxL) * 100 : 0;
+                  return `<div class="bar-item" data-state-filter="${esc(s.state)}">
+                    <div class="bar-top"><span class="bar-name">${esc(s.state)} (${esc(s.region)}) &middot; Disc ${fmtPct(s.avgDisc)}</span><span class="bar-val ${s.profit >= 0 ? "pos" : "neg"}">${fmt$(s.profit)}</span></div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:#dc2626"></div></div>
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">State Performance Explorer (Click Headers to Sort)</div></div></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="sortable" data-sort="state">State</th>
+                    <th class="sortable" data-sort="region">Region</th>
+                    <th class="sortable num" data-sort="ordersCount">Orders</th>
+                    <th class="sortable num" data-sort="sales">Sales</th>
+                    <th class="sortable num" data-sort="profit">Profit</th>
+                    <th class="sortable num" data-sort="margin">Margin %</th>
+                    <th class="sortable num" data-sort="avgDisc">Avg Discount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${sortedTable.map((s) => `
+                    <tr data-state-filter="${esc(s.state)}" style="cursor:pointer;">
+                      <td><strong>${esc(s.state)}</strong></td>
+                      <td>${esc(s.region)}</td>
+                      <td class="num">${fmtInt(s.ordersCount)}</td>
+                      <td class="num">${fmt$(s.sales)}</td>
+                      <td class="num ${s.profit >= 0 ? "pos" : "neg"}">${fmt$(s.profit)}</td>
+                      <td class="num"><span class="badge ${s.margin >= 15 ? "badge-good" : s.margin >= 0 ? "badge-info" : "badge-bad"}">${fmtPct(s.margin)}</span></td>
+                      <td class="num">${fmtPct(s.avgDisc)}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderPage5(facts, kpi) {
+        const cap = state.discountCap / 100;
+        let simProfit = 0;
+        const bands = [
+          { label: "0%", min: -1, max: 0, sales: 0, profit: 0, lines: 0, loss: 0 },
+          { label: "1-10%", min: 0, max: 0.10, sales: 0, profit: 0, lines: 0, loss: 0 },
+          { label: "11-20%", min: 0.10, max: 0.20, sales: 0, profit: 0, lines: 0, loss: 0 },
+          { label: "21-30%", min: 0.20, max: 0.30, sales: 0, profit: 0, lines: 0, loss: 0 },
+          { label: "31-50%", min: 0.30, max: 0.50, sales: 0, profit: 0, lines: 0, loss: 0 },
+          { label: ">50%", min: 0.50, max: 2.0, sales: 0, profit: 0, lines: 0, loss: 0 }
+        ];
+        const subMap = new Map();
+        const prodMap = new Map();
+
+        for (const f of facts) {
+          const disc = f[10], sales = f[8], profit = f[11], estCost = f[12];
+          if (disc <= cap) {
+            simProfit += profit;
+          } else {
+            const listPrice = disc < 1 ? sales / (1 - disc) : sales;
+            const cappedSales = listPrice * (1 - cap);
+            simProfit += cappedSales - estCost;
+          }
+
+          const b = disc === 0 ? bands[0] : disc <= 0.10 ? bands[1] : disc <= 0.20 ? bands[2] : disc <= 0.30 ? bands[3] : disc <= 0.50 ? bands[4] : bands[5];
+          b.sales += sales; b.profit += profit; b.lines++; if (profit < 0) b.loss++;
+
+          const p = D.products[f[4]];
+          const sObj = subMap.get(p[3]) || { sub: p[3], cat: p[2], sales: 0, profit: 0, disc: 0, n: 0 };
+          sObj.sales += sales; sObj.profit += profit; sObj.disc += disc; sObj.n++;
+          subMap.set(p[3], sObj);
+
+          const pObj = prodMap.get(f[4]) || { name: p[1], sub: p[3], sales: 0, profit: 0, disc: 0, n: 0, loss: 0 };
+          pObj.sales += sales; pObj.profit += profit; pObj.disc += disc; pObj.n++; if (profit < 0) pObj.loss++;
+          prodMap.set(f[4], pObj);
+        }
+
+        const recovery = simProfit - kpi.profit;
+        const subs = [...subMap.values()].map((s) => ({ ...s, margin: s.sales ? (s.profit / s.sales) * 100 : 0, avgDisc: s.n ? (s.disc / s.n) * 100 : 0 })).sort((a, b) => b.profit - a.profit);
+        const maxSubAbs = Math.max(...subs.map((s) => Math.abs(s.profit)), 1);
+        const lossProds = [...prodMap.values()].sort((a, b) => a.profit - b.profit).slice(0, 15);
+
+        // Discount Cliff SVG
+        const W = 540, H = 240, pL = 56, pR = 20, pT = 20, pB = 34;
+        const iW = W - pL - pR, iH = H - pT - pB;
+        const maxBandAbs = Math.max(...bands.map((b) => Math.abs(b.profit)), 1000);
+        const yZero = pT + (maxBandAbs / (maxBandAbs * 1.4)) * iH; // put zero line cleanly
+        const posMax = Math.max(...bands.map((b) => b.profit), 1);
+        const negMin = Math.min(...bands.map((b) => b.profit), 0);
+        const totalSpan = posMax - negMin || 1;
+        const zeroY = pT + (posMax / totalSpan) * iH;
+
+        let cliffSvg = `<svg viewBox="0 0 ${W} ${H}" class="svg-box">`;
+        cliffSvg += `<line x1="${pL}" y1="${zeroY}" x2="${W - pR}" y2="${zeroY}" stroke="#475569" stroke-width="1.3"/>`;
+        cliffSvg += `<text x="${pL - 6}" y="${zeroY + 4}" text-anchor="end" font-size="10" fill="#475569">$0</text>`;
+        bands.forEach((b, idx) => {
+          const x = pL + (idx + 0.5) * (iW / bands.length);
+          const bw = iW / bands.length - 14;
+          const h = (Math.abs(b.profit) / totalSpan) * iH;
+          const y = b.profit >= 0 ? zeroY - h : zeroY;
+          const m = b.sales ? (b.profit / b.sales) * 100 : 0;
+          const tipHtml = `<strong>Discount Band: ${b.label}</strong><br>Lines: ${fmtInt(b.lines)} (${fmtInt(b.loss)} loss)<br>Sales: ${fmt$(b.sales)}<br>Profit: ${fmt$(b.profit)}<br>Margin: ${fmtPct(m)}`;
+          cliffSvg += `<rect x="${x - bw / 2}" y="${y}" width="${bw}" height="${Math.max(2, h)}" rx="3" fill="${b.profit >= 0 ? "#059669" : "#dc2626"}" data-tip="${esc(tipHtml)}"/>`;
+          cliffSvg += `<text x="${x}" y="${b.profit >= 0 ? y - 5 : y + h + 12}" text-anchor="middle" font-size="10" font-weight="700" fill="${b.profit >= 0 ? "#059669" : "#dc2626"}">${fmtShort$(b.profit)}</text>`;
+          cliffSvg += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">${b.label}</text>`;
+        });
+        cliffSvg += `</svg>`;
+
+        // Scatter SVG (Avg Discount % vs Profit Margin % by Sub-Category)
+        const sW = 540, sH = 240, spL = 48, spR = 20, spT = 18, spB = 34;
+        const siW = sW - spL - spR, siH = sH - spT - spB;
+        const maxD = 45, minMarg = -20, maxMarg = 50;
+        let scatSvg = `<svg viewBox="0 0 ${sW} ${sH}" class="svg-box">`;
+        const zY = spT + ((maxMarg - 0) / (maxMarg - minMarg)) * siH;
+        const capX = spL + (20 / maxD) * siW;
+        scatSvg += `<line x1="${spL}" y1="${zY}" x2="${sW - spR}" y2="${zY}" stroke="#94a3b8" stroke-dasharray="4,3"/>`;
+        scatSvg += `<line x1="${capX}" y1="${spT}" x2="${capX}" y2="${sH - spB}" stroke="#dc2626" stroke-dasharray="4,3"/>`;
+        scatSvg += `<text x="${capX + 4}" y="${spT + 10}" font-size="9.5" fill="#dc2626" font-weight="700">20% Threshold</text>`;
+        scatSvg += `<text x="${spL - 6}" y="${zY + 3}" text-anchor="end" font-size="9.5" fill="#64748b">0%</text>`;
+        subs.forEach((s) => {
+          const cx = spL + (Math.min(maxD, s.avgDisc) / maxD) * siW;
+          const cy = spT + ((maxMarg - Math.max(minMarg, Math.min(maxMarg, s.margin))) / (maxMarg - minMarg)) * siH;
+          const rad = Math.max(5, Math.min(16, Math.sqrt(s.sales / 1800)));
+          const col = s.profit < 0 ? "#dc2626" : CAT_COLORS[s.cat] || "#2563eb";
+          const tipHtml = `<strong>${esc(s.sub)} (${esc(s.cat)})</strong><br>Avg Discount: ${fmtPct(s.avgDisc)}<br>Margin: ${fmtPct(s.margin)}<br>Sales: ${fmt$(s.sales)}<br>Profit: ${fmt$(s.profit)}`;
+          scatSvg += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${col}" opacity="0.78" stroke="#fff" stroke-width="1.2" data-tip="${esc(tipHtml)}"/>`;
+          if (Math.abs(s.profit) > 15000 || s.profit < 0 || s.avgDisc > 25) {
+            scatSvg += `<text x="${cx + rad + 3}" y="${cy + 3}" font-size="9.5" fill="#334155" font-weight="600">${esc(s.sub)}</text>`;
+          }
+        });
+        scatSvg += `<text x="${spL + siW / 2}" y="${sH - 6}" text-anchor="middle" font-size="10" fill="#64748b">Average Discount % &rarr;</text>`;
+        scatSvg += `</svg>`;
+
+        return `
+          <div class="whatif-box">
+            <div>
+              <div style="font-size:14px;font-weight:800;color:#1e3a8a;">What-If Strategy Simulator: Cap Maximum Discount</div>
+              <div style="font-size:12px;color:#334155;">Simulates holding unit cost &amp; volume constant while capping discounts at the selected threshold.</div>
+            </div>
+            <div class="slider-wrap">
+              <label for="capSlider" style="font-size:12.5px;font-weight:700;">Discount Cap: <span id="capVal" style="color:#1e3a8a;">${state.discountCap}%</span></label>
+              <input id="capSlider" type="range" min="0" max="50" step="5" value="${state.discountCap}" />
+            </div>
+            <div style="display:flex;gap:18px;align-items:center;">
+              <div><div style="font-size:10.5px;color:#64748b;font-weight:700;">SIMULATED PROFIT</div><div style="font-size:18px;font-weight:800;color:#059669;">${fmt$(simProfit)}</div></div>
+              <div><div style="font-size:10.5px;color:#64748b;font-weight:700;">PROFIT RECOVERY</div><div style="font-size:18px;font-weight:800;color:#1e3a8a;">+${fmt$(recovery)}</div></div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card bad"><div class="kpi-label">Loss-Making Lines</div><div class="kpi-value">${fmtInt(kpi.lossLines)}</div><div class="kpi-sub"><span>${fmtPct(kpi.lossPct)} of filtered lines</span></div></div>
+            <div class="kpi-card good"><div class="kpi-label">Gross Profit (Winners)</div><div class="kpi-value">${fmt$(kpi.grossProfit)}</div><div class="kpi-sub"><span>From profitable lines</span></div></div>
+            <div class="kpi-card bad"><div class="kpi-label">Gross Loss (Bleed)</div><div class="kpi-value">${fmt$(kpi.grossLoss)}</div><div class="kpi-sub"><span>Destroyed by deep discounts</span></div></div>
+            <div class="kpi-card good"><div class="kpi-label">Net Profit (Actual)</div><div class="kpi-value">${fmt$(kpi.profit)}</div><div class="kpi-sub"><span>Margin: ${fmtPct(kpi.margin)}</span></div></div>
+            <div class="kpi-card good"><div class="kpi-label">Simulated Profit (${state.discountCap}% Cap)</div><div class="kpi-value">${fmt$(simProfit)}</div><div class="kpi-sub"><span class="badge badge-good">+${fmtShort$(recovery)} lift</span></div></div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">The Discount Cliff: Net Profit by Discount Band</div>
+                  <div class="card-subtitle">Every tier above 20% discount is net-negative; &gt;50% discounts yield -119.2% margin</div>
+                </div>
+              </div>
+              ${cliffSvg}
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Sub-Category Discount % vs Profit Margin %</div>
+                  <div class="card-subtitle">Bubble size = Sales &middot; Vertical line marks the 20% profitability boundary</div>
+                </div>
+              </div>
+              ${scatSvg}
+            </div>
+          </div>
+
+          <div class="grid-40-60" style="margin-top:16px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">All 17 Sub-Categories Ranked by Profit</div>
+                  <div class="card-subtitle">Tables (-$17.7K), Bookcases (-$3.5K), and Supplies (-$1.2K) lose money</div>
+                </div>
+              </div>
+              <div class="bar-list" style="max-height:360px;overflow-y:auto;">
+                ${subs.map((s) => `
+                  <div class="bar-item" data-tip="<strong>${esc(s.sub)}</strong><br>Sales: ${fmt$(s.sales)}<br>Profit: ${fmt$(s.profit)} (${fmtPct(s.margin)})<br>Avg Discount: ${fmtPct(s.avgDisc)}">
+                    <div class="bar-top">
+                      <span class="bar-name">${esc(s.sub)} <span style="font-weight:400;color:#64748b;">(${fmtPct(s.avgDisc)} disc)</span></span>
+                      <span class="bar-val ${s.profit >= 0 ? "pos" : "neg"}">${fmt$(s.profit)}</span>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill" style="width:${(Math.abs(s.profit) / maxSubAbs) * 100}%;background:${s.profit >= 0 ? "#059669" : "#dc2626"}"></div></div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Top 15 Loss-Making Products (Root-Cause Diagnostic)</div>
+                  <div class="card-subtitle">High-ticket Machines &amp; Conference Tables sold at 28&ndash;53% discounts</div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Product Name</th><th>Sub-Cat</th><th class="num">Loss Lines</th><th class="num">Avg Disc</th><th class="num">Sales</th><th class="num">Net Loss</th></tr></thead>
+                  <tbody>
+                    ${lossProds.map((p) => `<tr>
+                      <td title="${esc(p.name)}">${esc(p.name.length > 42 ? p.name.slice(0, 42) + "..." : p.name)}</td>
+                      <td>${esc(p.sub)}</td>
+                      <td class="num">${p.loss}/${p.n}</td>
+                      <td class="num neg">${fmtPct((p.disc / (p.n || 1)) * 100)}</td>
+                      <td class="num">${fmt$(p.sales)}</td>
+                      <td class="num neg">${fmt$(p.profit)}</td>
+                    </tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px;">
+            <div class="card-header"><div><div class="card-title">SQL &amp; Power Query Data Quality Audit Log</div><div class="card-subtitle">Automated checks executed during Star Schema ingestion</div></div></div>
+            <table>
+              <thead><tr><th>Audit Check</th><th class="num">Issues Detected</th><th>Resolution Applied</th></tr></thead>
+              <tbody>
+                ${D.audit.map((a) => `<tr>
+                  <td><strong>${esc(a.check_name)}</strong></td>
+                  <td class="num"><span class="badge ${a.issue_count > 0 ? "badge-warn" : "badge-good"}">${fmtInt(a.issue_count)}</span></td>
+                  <td>${esc(a.resolution)}</td>
+                </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function render() {
+        const facts = getFilteredFacts(false);
+        const kpi = aggregate(facts);
+        renderChips(facts);
+
+        const target = document.getElementById("pageContent");
+        if (state.page === 1) target.innerHTML = renderPage1(facts, kpi);
+        else if (state.page === 2) target.innerHTML = renderPage2(facts, kpi);
+        else if (state.page === 3) target.innerHTML = renderPage3(facts, kpi);
+        else if (state.page === 4) target.innerHTML = renderPage4(facts, kpi);
+        else if (state.page === 5) target.innerHTML = renderPage5(facts, kpi);
+
+        // Bind interactive cross-filters
+        target.querySelectorAll("[data-filter-val]").forEach((el) => {
+          el.addEventListener("click", () => toggleSlicer("category", el.getAttribute("data-filter-val")));
+        });
+        target.querySelectorAll("[data-reg-filter]").forEach((el) => {
+          el.addEventListener("click", () => toggleSlicer("region", el.getAttribute("data-reg-filter")));
+        });
+        target.querySelectorAll("[data-seg-filter]").forEach((el) => {
+          el.addEventListener("click", () => toggleSlicer("segment", el.getAttribute("data-seg-filter")));
+        });
+        target.querySelectorAll("[data-year-filter]").forEach((el) => {
+          el.addEventListener("click", () => toggleSlicer("year", el.getAttribute("data-year-filter")));
+        });
+        target.querySelectorAll("[data-state-filter]").forEach((el) => {
+          el.addEventListener("click", () => {
+            const st = el.getAttribute("data-state-filter");
+            state.stateFilter = state.stateFilter === st ? "ALL" : st;
+            render();
+          });
+        });
+        target.querySelectorAll("th[data-sort]").forEach((th) => {
+          th.addEventListener("click", () => {
+            const col = th.getAttribute("data-sort");
+            if (state.stateSortCol === col) state.stateSortAsc = !state.stateSortAsc;
+            else { state.stateSortCol = col; state.stateSortAsc = col === "state" || col === "region"; }
+            render();
+          });
+        });
+
+        const slider = document.getElementById("capSlider");
+        if (slider) {
+          slider.addEventListener("input", (e) => {
+            state.discountCap = Number(e.target.value);
+            render();
+            const restored = document.getElementById("capSlider");
+            if (restored) restored.focus();
+          });
+        }
+
+        bindTooltips();
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

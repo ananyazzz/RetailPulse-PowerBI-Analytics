@@ -1,0 +1,241 @@
+// ============================================================================
+// RetailPulse – Power BI DAX Measures Library
+// Model Tables:
+//   fact_sales      (sales_line_id, order_id, order_date_key, ship_date_key,
+//                    customer_id, product_key, geo_key, ship_mode, ship_days,
+//                    sales, quantity, discount, discount_band, discount_amount,
+//                    profit, estimated_cost, is_loss_item)
+//   dim_date        (date_key, full_date [Date], year, quarter, month_num, ...)
+//   dim_customers   (customer_id, customer_name, segment, customer_tier, ...)
+//   dim_products    (product_key, product_id, product_name, category, sub_category)
+//   dim_geography   (geo_key, country, region, state, city, postal_code)
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. CORE FINANCIAL & VOLUME KPIs
+// ----------------------------------------------------------------------------
+Total Sales =
+SUM ( fact_sales[sales] )
+
+Total Profit =
+SUM ( fact_sales[profit] )
+
+Total Cost =
+SUM ( fact_sales[estimated_cost] )
+
+Profit Margin % =
+DIVIDE ( [Total Profit], [Total Sales], 0 )
+
+Total Orders =
+DISTINCTCOUNT ( fact_sales[order_id] )
+
+Total Quantity =
+SUM ( fact_sales[quantity] )
+
+Average Order Value (AOV) =
+DIVIDE ( [Total Sales], [Total Orders], 0 )
+
+Profit per Order =
+DIVIDE ( [Total Profit], [Total Orders], 0 )
+
+Avg Unit Selling Price =
+DIVIDE ( [Total Sales], [Total Quantity], 0 )
+
+Total Discount Given $ =
+SUM ( fact_sales[discount_amount] )
+
+Average Discount % =
+AVERAGE ( fact_sales[discount] )
+
+Weighted Avg Discount % =
+DIVIDE ( [Total Discount Given $], [Total Sales] + [Total Discount Given $], 0 )
+
+Avg Shipping Lead Time (Days) =
+AVERAGE ( fact_sales[ship_days] )
+
+// ----------------------------------------------------------------------------
+// 2. TIME INTELLIGENCE & GROWTH (Requires dim_date marked as Date Table)
+// ----------------------------------------------------------------------------
+Sales PY =
+CALCULATE (
+    [Total Sales],
+    SAMEPERIODLASTYEAR ( dim_date[full_date] )
+)
+
+Sales YoY $ =
+[Total Sales] - [Sales PY]
+
+Sales YoY Growth % =
+VAR PrevYearSales = [Sales PY]
+RETURN
+    IF (
+        NOT ISBLANK ( PrevYearSales ) && PrevYearSales <> 0,
+        DIVIDE ( [Total Sales] - PrevYearSales, PrevYearSales )
+    )
+
+Profit PY =
+CALCULATE (
+    [Total Profit],
+    SAMEPERIODLASTYEAR ( dim_date[full_date] )
+)
+
+Profit YoY Growth % =
+VAR PrevYearProfit = [Profit PY]
+RETURN
+    IF (
+        NOT ISBLANK ( PrevYearProfit ) && PrevYearProfit <> 0,
+        DIVIDE ( [Total Profit] - PrevYearProfit, ABS ( PrevYearProfit ) )
+    )
+
+Sales MoM % =
+VAR PrevMonthSales =
+    CALCULATE (
+        [Total Sales],
+        DATEADD ( dim_date[full_date], -1, MONTH )
+    )
+RETURN
+    IF (
+        NOT ISBLANK ( PrevMonthSales ) && PrevMonthSales <> 0,
+        DIVIDE ( [Total Sales] - PrevMonthSales, PrevMonthSales )
+    )
+
+Sales YTD =
+TOTALYTD ( [Total Sales], dim_date[full_date] )
+
+Profit YTD =
+TOTALYTD ( [Total Profit], dim_date[full_date] )
+
+Sales 3M Moving Avg =
+AVERAGEX (
+    DATESINPERIOD ( dim_date[full_date], LASTDATE ( dim_date[full_date] ), -3, MONTH ),
+    [Total Sales]
+)
+
+// ----------------------------------------------------------------------------
+// 3. CUSTOMER ANALYTICS & SEGMENTATION
+// ----------------------------------------------------------------------------
+Active Customers =
+DISTINCTCOUNT ( fact_sales[customer_id] )
+
+Revenue per Customer =
+DIVIDE ( [Total Sales], [Active Customers], 0 )
+
+Profit per Customer =
+DIVIDE ( [Total Profit], [Active Customers], 0 )
+
+Orders per Customer =
+DIVIDE ( [Total Orders], [Active Customers], 0 )
+
+Repeat Customers =
+CALCULATE (
+    DISTINCTCOUNT ( fact_sales[customer_id] ),
+    FILTER (
+        VALUES ( dim_customers[customer_id] ),
+        CALCULATE ( DISTINCTCOUNT ( fact_sales[order_id] ) ) > 1
+    )
+)
+
+Repeat Customer Rate % =
+DIVIDE ( [Repeat Customers], [Active Customers], 0 )
+
+Segment Sales Share % =
+DIVIDE (
+    [Total Sales],
+    CALCULATE ( [Total Sales], REMOVEFILTERS ( dim_customers[segment] ) ),
+    0
+)
+
+// ----------------------------------------------------------------------------
+// 4. REGIONAL & SHIPPING PERFORMANCE
+// ----------------------------------------------------------------------------
+Region Sales Share % =
+DIVIDE (
+    [Total Sales],
+    CALCULATE ( [Total Sales], REMOVEFILTERS ( dim_geography[region] ) ),
+    0
+)
+
+Region Profit Rank =
+RANKX (
+    ALL ( dim_geography[region] ),
+    [Total Profit],
+    ,
+    DESC,
+    DENSE
+)
+
+State Profit Rank =
+RANKX (
+    ALLSELECTED ( dim_geography[state] ),
+    [Total Profit],
+    ,
+    DESC,
+    DENSE
+)
+
+// ----------------------------------------------------------------------------
+// 5. PROFITABILITY, LOSS DIAGNOSTICS & WHAT-IF SIMULATION
+// ----------------------------------------------------------------------------
+Loss-Making Line Items =
+CALCULATE (
+    COUNTROWS ( fact_sales ),
+    fact_sales[profit] < 0
+)
+
+Loss Line Item % =
+DIVIDE ( [Loss-Making Line Items], COUNTROWS ( fact_sales ), 0 )
+
+Total Gross Loss $ =
+CALCULATE (
+    SUM ( fact_sales[profit] ),
+    fact_sales[profit] < 0
+)
+
+Total Gross Profit $ =
+CALCULATE (
+    SUM ( fact_sales[profit] ),
+    fact_sales[profit] >= 0
+)
+
+Unprofitable Products Count =
+COUNTROWS (
+    FILTER (
+        VALUES ( dim_products[product_key] ),
+        [Total Profit] < 0
+    )
+)
+
+Product Revenue Rank =
+RANKX (
+    ALLSELECTED ( dim_products[product_name] ),
+    [Total Sales],
+    ,
+    DESC,
+    DENSE
+)
+
+// Conditional Formatting Helper: Profit Color Hex
+Profit Status Color =
+SWITCH (
+    TRUE (),
+    [Total Profit] < 0, "#DC2626",
+    [Profit Margin %] >= 0.20, "#059669",
+    [Profit Margin %] >= 0.10, "#2563EB",
+    "#D97706"
+)
+
+// What-If Parameter Simulation (Discount Cap at 20%)
+Simulated Profit (20% Discount Cap) =
+SUMX (
+    fact_sales,
+    IF (
+        fact_sales[discount] <= 0.20,
+        fact_sales[profit],
+        VAR ListPrice = DIVIDE ( fact_sales[sales], 1 - fact_sales[discount] )
+        VAR CappedSales = ListPrice * 0.80
+        RETURN CappedSales - fact_sales[estimated_cost]
+    )
+)
+
+Profit Recovery Opportunity $ =
+[Simulated Profit (20% Discount Cap)] - [Total Profit]

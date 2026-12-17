@@ -1,0 +1,6 @@
+check_id,check_name,issue_count,resolution
+1,Exact Duplicate Line Items (excl. Row ID),1,Retained earliest Row ID; removed exact duplicate Row ID 3407 on order US-2014-150119.
+2,Leading Zero Stripped in Postal Code (< 10000),449,"Cast postal_code to 5-character zero-padded TEXT (e.g., 05401)."
+3,Product ID Mapped to Multiple Product Names,32,"Introduced surrogate product_key on unique (product_id, product_name, category, sub_category) to preserve 1:N star schema integrity."
+4,Postal Code Shared Across Multiple Cities,1,"Introduced surrogate geo_key on unique (country, region, state, city, postal_code_5) instead of keying on postal_code."
+5,Negative Ship Lead Time (Ship Date < Order Date),0,Verified zero occurrences; ship_days >= 0 for all rows.
